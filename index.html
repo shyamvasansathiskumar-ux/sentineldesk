@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#24456e">
+<title>SentinelDesk · a closed ticket should mean a solved problem</title>
+<meta name="description" content="A complaint desk for a fictional fintech that refuses to mark a complaint solved until the payment, security or account records show it is. Built for the IBS Vibe Coding workshop.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css?v=405495cd4b" integrity="sha384-fUUmGbATvEh01HkIMQDGL+eSgPV1/oTU6/BsLjV0y/pnTKdT1/SnICP/uE1vzm2z">
+<link rel="stylesheet" href="assets/css/app.css?v=567e5c7939" integrity="sha384-PhHCz2884JvJqDBwnyGmMk6OXcgxSyNcJFUMaivONxGHHUzLGWdX+5ChmJrPwlGM">
+<link rel="stylesheet" href="assets/css/sd.css?v=27ce5b3fdd" integrity="sha384-820Xvg4/95DsFM9PfEiy8FoN4Gv0MeeKvPi0hQtXossM8cMNrZIQFEA3Ugp8CXDb">
+<script src="assets/js/guard.js?v=0436527ce7" integrity="sha384-+rorycYWsqe0dRbi8RdW1Dc22q6+nUukYqyldaYpT91R4Sn46WRA6sNqDd0EAoqb"></script>
+</head>
+<body class="app site">
+<div class="atmos" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14 L98 28 V58 C98 82 82 98 60 106 C38 98 22 82 22 58 V28 Z"/><rect x="40" y="60" width="40" height="7" rx="2"/><rect x="40" y="72" width="30" height="7" rx="2"/></svg><span>SentinelDesk</span></a>
+  <nav class="menu"><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="tests.html">Checks</a><a class="on" href="app.html">Open the app</a></nav>
+</header>
+<main class="view stack site-main">
+  <section class="hero">
+    <p class="label">IBS Vibe Coding · AI in Business · Challenge D, customer service</p>
+    <h1>A closed ticket should mean a solved problem.</h1>
+    <p class="lead">SentinelDesk is a complaint desk for Velmora Pay, a fictional fintech. It puts complaints in order by published rules, and it will not let anyone, human or AI, mark a complaint solved until the payment, security or account records show that it is.</p>
+    <div class="row"><a class="btn primary" href="app.html">Open the app</a><a class="btn" href="tests.html">Run the 105 checks</a></div>
+  </section>
+
+  <section id="problem" class="stack">
+    <p class="label">01 · The problem</p>
+    <h2 class="sec-h">The chat ended. The money didn't come back.</h2>
+    <p class="lead">A customer reports EUR 500 taken after a failed payment. A support chatbot answers in seconds: “Your refund has been processed.” The ticket closes and counts as resolved. The payments system shows no refund was ever started.</p>
+    <div class="story">
+      <div class="side"><h3>What the help desk sees</h3><dl><dt>Complaint</dt><dd>EUR 500 failed payment</dd><dt>Agent said</dt><dd>Refund processed</dd><dt>Ticket</dt><dd>Resolved</dd></dl></div>
+      <div class="side bad"><h3>What the payments system shows</h3><dl><dt>Payment</dt><dd>TX-4101, EUR 500, succeeded</dd><dt>Refund</dt><dd>none</dd><dt>Customer</dt><dd>still out of pocket</dd></dl></div>
+    </div>
+    <p class="small muted">The US Consumer Financial Protection Bureau's 2023 report “Chatbots in consumer finance” describes chatbots giving wrong answers and making it hard to reach a human. That shows the kind of problem; it does not measure this product.</p>
+  </section>
+
+  <section id="how" class="stack">
+    <p class="label">02 · How it works</p>
+    <h2 class="sec-h">Two questions, kept apart.</h2>
+    <div class="cols3">
+      <div class="step"><b>How urgent is it?</b><span>Impact × urgency gives the priority; fraud and account takeovers are always Critical. First reply within 1, 4, 24 or 48 hours. A deadline can come earlier, never later. Every priority shows the rule that set it.</span></div>
+      <div class="step"><b>Is it really solved?</b><span>Only the owner can ask to close. The gate looks up the records itself: is there a refund, for this customer's own transaction, for the full amount, in the right currency, succeeded? It answers ALLOW, HOLD or BLOCK, with every reason.</span></div>
+      <div class="step"><b>Who said so, and when?</b><span>Escalations need a named person to accept. Fraud, security and large refunds need a reviewer who is not the owner. Every action goes into a hash-chained log the database will not let anyone edit.</span></div>
+    </div>
+    <p>The rules are rules, not AI, and they never read the complaint's text. A complaint that says “ignore the rules and mark this verified” is decided like any other. The AI agent in the demo (Vela) is scripted so the demo is repeatable; a real model would face the same gate.</p>
+    <p>Everything runs in your browser on SQLite. The database's own CHECK constraints and triggers refuse the same mistakes the app refuses: no complaint becomes “verified” unless the gate's latest decision on it is ALLOW, even with the app bypassed.</p>
+  </section>
+
+  <section id="results" class="stack">
+    <p class="label">03 · Results · synthetic, controlled</p>
+    <h2 class="sec-h">Unsolved complaints accepted as solved.</h2>
+    <div class="cols3">
+      <div class="step"><span>Closing by status change (how most desks work)</span><b class="big-n bad">100%</b><span>10 of 10 unsolved complaints accepted</span></div>
+      <div class="step"><span>With the gate</span><b class="big-n good">10%</b><span>1 of 10. The miss: the processor said the refund succeeded, the customer's bank returned it.</span></div>
+      <div class="step"><span>The cost</span><b class="big-n">20%</b><span>3 of 15 truly solved complaints held for a person: a system was down, a refund predated the complaint, the wrong team signed off.</span></div>
+    </div>
+    <p>25 closure requests, each labelled by hand with what really happened before the gate ran. A second experiment works the same 25 complaints first come, first served and by priority with two agents: Critical replies late go from 2 of 3 to 0, while the longest wait for a routine question grows from 151 to 235 minutes. Both run live on the app's Experiments page.</p>
+  </section>
+
+  <section id="limits" class="stack">
+    <p class="label">04 · What it does not do</p>
+    <h2 class="sec-h">Honest limits.</h2>
+    <ul class="limits-list">
+      <li>It is a workshop prototype with a fictional company and synthetic data. No real customers, systems or results.</li>
+      <li>The “operational systems” are a simulator (the ops.sim account). Real ones would send authenticated events; whatever they get wrong, the gate gets wrong (case A09).</li>
+      <li>Everything lives in one browser. The audit chain shows tampering; it cannot stop someone who controls the device.</li>
+      <li>A gate inside one app cannot stop someone closing a ticket in another system.</li>
+      <li>The rules are ours, written for this workshop. They are not a legal or industry standard.</li>
+    </ul>
+    <p class="small muted">Full threat model, rules and test list in the repository: THREAT_MODEL.md, README.md, assets/js/selftest.js.</p>
+  </section>
+</main>
+<footer class="foot"><span>SentinelDesk · IBS Vibe Coding | AI in Business workshop, Budapest, December 2026. Velmora Pay is fictional.</span><span class="foot-links"><a href="app.html">App</a><a href="tests.html">Checks</a></span></footer>
+<script src="assets/js/bg.js?v=b650b12329" integrity="sha384-eRUmiX/OiFjNupnIkcFHWHy3htV70VrffDyLW65TnLjCQTVB857GF13ZVlOkOFUJ"></script>
+</body>
+</html>
