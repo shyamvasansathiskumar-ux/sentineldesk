@@ -2,43 +2,82 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1433">
-<title>SentinelDesk</title>
-<meta name="description" content="A complaint desk that checks the evidence before it accepts that a problem is solved. Fictional company, synthetic data, runs in your browser.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2c5e3f">
+<title>SentinelDesk · live demo</title>
+<meta name="description" content="The SentinelDesk complaint desk running in your browser: work the queue, run the AI agent, record a refund, and watch the closure gate allow, hold or block.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/desk.css?v=8ad20e7436" integrity="sha384-FBsIrPE4U+PZm/pznELCEf2TEChvoOy7xHXTo4wyrU3MvBU+V0fB2F+sJ4DUNVV/">
-<script src="assets/js/guard.js?v=0436527ce7" integrity="sha384-+rorycYWsqe0dRbi8RdW1Dc22q6+nUukYqyldaYpT91R4Sn46WRA6sNqDd0EAoqb"></script>
+<noscript><link rel="stylesheet" href="assets/css/noscript.css?v=d468861d3d" integrity="sha384-oJTjbKc4KF0CSVX/+iuNmO/ha5+51lJGvNUZzS8pEa45BTed0AuYLbMpWz516MLz"></noscript>
+<link rel="stylesheet" href="assets/css/base.css?v=4bcaab87cb" integrity="sha384-ap2zbhCnZbMMAjDrb5MjrnAfQxiateCr09w+9omHJbhnTlJv48Qan8eqmECMKA2f">
+<link rel="stylesheet" href="assets/css/app.css?v=7d0ce8b5af" integrity="sha384-W3yfylPxrrDIaZIb3wYJNEzE4KKcGkhn4VOF1mft7Wg7m03VeWxPXlU8H5TL5gAT">
+<link rel="stylesheet" href="assets/css/app-fx.css?v=9dbcbf818c" integrity="sha384-1gLCAr6bLeYB3JO9RaJyVPFaTTQ47MpntMVGJ4mLWikZB68UFznOduoZeGJRSJ+B">
+<link rel="stylesheet" href="assets/css/loader.css?v=6a0c0f3128" integrity="sha384-a7gD2N38++oFuIK6Qz+KBtcKm9YT/AcjjTo/GaiPUt5qPx5bRMP2pcj4B7nkNTav">
+<link rel="stylesheet" href="assets/css/sd.css?v=7ea3ea742d" integrity="sha384-aRXi4YSXkEDNruRsscEOkeq/68yfoYFNmXNgE17M4szXqRf3sq9RSyif9Mc7biAh">
+<link rel="stylesheet" href="assets/css/sd-site.css?v=dd5bb07cd9" integrity="sha384-+/q7iadUyuAAqrUfvglpYv37c0c46P7VtMXLtu2PHFZcRx1pr08ssFLKtwGySy0J">
+<script src="assets/js/guard.js?v=2401319e67" integrity="sha384-qg5GkDayogkpSPdjacxb9ZtlYbO7dlXUW6H17A1pg16S3leWZSkBzN0t0dvzO/ya"></script>
 </head>
-<body class="app">
-<div id="splash" class="splash" role="status" aria-live="polite">
-  <div class="splash-in">
-    <div class="splash-strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <p class="splash-word">SentinelDesk</p>
-    <p class="splash-foot" id="splashFoot">Loading</p>
+<body class="app" data-cursor="ring">
+<div class="atmos" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div id="splash" class="loader" role="status" aria-live="polite">
+  <div class="ld-panel ld-top"></div><div class="ld-panel ld-bot"></div>
+  <div class="ld-in">
+    <div class="ld-corner"><span class="ld-brand">SentinelDesk</span><span class="hide-s">Live demo · runs in this tab</span></div>
+    <div class="ld-center">
+      <div class="ld-floor" aria-hidden="true"></div>
+      <div class="ld-obj">
+        <i class="ld-shadow"></i>
+        <svg class="ld-fallback" viewBox="0 0 120 120" aria-hidden="true"><path class="tag" d="M22 30 H78 L100 52 V96 H22 Z" /><circle class="hole" cx="84" cy="44" r="5" /><rect class="bar" x="34" y="56" width="44" height="7" rx="2" /><rect class="bar" x="34" y="69" width="32" height="7" rx="2" /><rect class="bar" x="34" y="82" width="20" height="7" rx="2" /></svg>
+        <canvas class="ld-gl"></canvas>
+        <span class="ld-stamp">VERIFIED</span>
+        <div class="ld-orbit" aria-hidden="true"><span>ALLOW · HOLD · BLOCK</span><span>16 TRIGGERS</span><span>PBKDF2 600k</span></div>
+      </div>
+      <p class="ld-ta sd-word">Velmora Pay</p>
+      <p class="ld-word">support desk</p>
+    </div>
+    <div class="ld-foot"><ol class="ld-log" aria-hidden="true"></ol><span class="ld-tag">Prioritise · Check · Prove</span><span class="ld-num"><b>0</b><i>%</i></span><span class="ld-status">Fetching the database engine</span></div>
   </div>
+  <div class="ld-bar"><i></i></div>
+  <p class="sr-only">Loading the demo</p>
 </div>
+
 <header class="top" id="top" hidden>
-  <a class="brand" href="index.html" aria-label="SentinelDesk project page"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#e8452c"/><rect x="34" y="2" width="28" height="28" rx="6" fill="#f7e463"/><rect x="2" y="34" width="28" height="28" rx="6" fill="#4fc1c6"/><rect x="35.5" y="35.5" width="25" height="25" rx="5" fill="none" stroke="#4fc1c6" stroke-width="3"/></svg><span>SentinelDesk <span class="muted">for Velmora Pay</span></span></a>
+  <a class="brand" href="index.html" aria-label="SentinelDesk project site">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 30 H78 L100 52 V96 H22 Z"/><circle cx="84" cy="44" r="5"/><rect x="34" y="56" width="44" height="7" rx="2"/><rect x="34" y="69" width="32" height="7" rx="2"/></svg>
+    <span>SentinelDesk <b class="muted">· Velmora Pay</b></span>
+  </a>
   <nav class="menu" id="menu" aria-label="App"></nav>
-  <div class="top-right"><span class="today" id="today"></span><button class="btn ghost icon" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu" hidden>Menu</button></div>
+  <div class="top-right">
+    <span class="today mono" id="today"></span>
+    <button class="btn ghost icon" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+  </div>
 </header>
+
 <main id="view" class="view" tabindex="-1"></main>
+
 <footer class="foot" id="foot" hidden>
-  <span>Velmora Pay is fictional. Every customer, transaction and amount is made up and stays on this device.</span>
-  <span class="foot-links"><a href="index.html">About</a><a href="tests.html">Run the checks</a><button class="linkish" id="resetBtn" type="button">Reset the demo</button></span>
+  <span>Velmora Pay is fictional. Every customer, transaction and amount is made up and stays in this browser.</span>
+  <span class="foot-links"><a href="index.html">Project site</a><a href="tests.html">Run the 105 checks</a><button class="linkish" id="resetBtn" type="button">Reset the demo</button></span>
 </footer>
+
 <div id="modal-root"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<noscript><p class="noscript">SentinelDesk needs JavaScript.</p></noscript>
+<noscript><p class="noscript">The demo needs JavaScript. The project site works without it.</p></noscript>
+
+<script src="assets/js/shim.js?v=8b657483a4" integrity="sha384-rrWpRnNY+aAPNkGFF5qVbP+YpbnuBBelQZG3qejnD9HN/XZh87QIT+6EqKNLIhqS"></script>
 <script src="vendor/sql-asm.js?v=c83beac167" integrity="sha384-04xICOv9QH4nIHeW9MhVi+rzSYpaWEc5wgg8nNu0tjhZAnVs2EtQj0JgwqQRDW+x"></script>
 <script src="assets/js/rules.js?v=13be592f2c" integrity="sha384-OKoNM5JnSg1tcnd84TRq3X0vXda3HMi8g7YOrmgd68/vMvecpwxtMxRgDbko/SWW"></script>
-<script src="assets/js/engine.js?v=b4c35d7ca1" integrity="sha384-odsU4iqp0gltM8toEznVEYnfLqLZAk9s+3kA5NGP6kZlYC0Sstq+V0ugWDUyRLNe"></script>
+<script src="assets/js/engine.js?v=8f3f7e2167" integrity="sha384-25rjoNkPx+APPSk8cudrpffGxa6ZADRiB5DfjBvwW5JDx7qJ0HhqsuauYXCgHRP7"></script>
 <script src="assets/js/seed.js?v=f0771e99a2" integrity="sha384-/4J3x/9n+krMPCDuofsuWuFTvOvGg1vGALuoLwdjpm7uxP9SnrgtJQ5Zn5vwph0F"></script>
 <script src="assets/js/fixtures.js?v=000c9ad810" integrity="sha384-VBQwixCXYmAPtxZuieNbJA2rsFKoIGoZSKaY2q79ujeV/UVN4ljWYKGOLliqZKnh"></script>
-<script src="assets/js/app.js?v=193ff5ef25" integrity="sha384-Q25hRC1drRukvnBiFUiq1FjqbrCuoszNeu6jh0R3b+az5VCxsL8tpdYFvZjNoUyo"></script>
+<script src="assets/js/clay3d.js?v=0c25e14702" integrity="sha384-HHeOFjk+gXlLpsWjdX76veYbEpfXcrIXTLB+WT+x/BWMy11jdrr1+e8/l4TeXW6b"></script>
+<script src="assets/js/loader.js?v=8f487d12f0" integrity="sha384-VKN7BrT0Z0RXspRld6dR+1Fetpf39b27jxBTtGVnJ6Q2HOE/jwd0ZfKLxjbV+dfM"></script>
+<script src="assets/js/app.js?v=78a32054a8" integrity="sha384-NoCM1RHUH/i+yqisqMEfBlurm7XoD94B0XaR3lYxaWsMsJoy2fTFGOAidltbYYEV"></script>
+<script src="assets/js/app-fx.js?v=5db50255fe" integrity="sha384-tjlCVFqvvF9iaJshtZDJLK1MxY4nE0tn9qXwfjxuys70JSkZa/G3Zb9D2Mbp8OpV"></script>
+<script src="assets/js/bg.js?v=dfb3890f54" integrity="sha384-8C1kjCjI1SuYIVIkz12WkTftAQIOWLk6Ke3oaE1MLyS9LlTRlPlOQW8KVvNjvcgl"></script>
+<script src="assets/js/cursor.js?v=eb080b7e27" integrity="sha384-YrKMKHVkvTGiUfhcZ/vkydok1E1AOsqf2/4udwjEimMwDsN1kADQ0B3kCEWOX0Gh"></script>
 </body>
 </html>

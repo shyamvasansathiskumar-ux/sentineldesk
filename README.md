@@ -12,6 +12,8 @@ Built for the IBS *Vibe Coding | AI in Business* workshop (Budapest, December 20
 
 SQLite runs as the pure-JavaScript build of sql.js, so the app works anywhere a page can run script, including sandboxed viewers that block WebAssembly.
 
+The look is the Thavanai design system: Bricolage Grotesque, Public Sans and Martian Mono, glass panels, a loader whose log lines are real start-up steps, and motion from GSAP and three.js on the project page. Every animation stops under `prefers-reduced-motion`.
+
 ## Problem statement (Deliverable 1)
 
 Customer support managers at Velmora Pay, a fictional fintech, rely on agents and an AI chatbot to prioritise complaints and mark them resolved. A ticket can be closed as "refund processed" when no refund exists, so unresolved money problems are counted as solved and urgent fraud cases can wait behind routine questions. We built SentinelDesk, a complaint desk that prioritises by transparent rules and accepts a resolution only when the payment, security or account records support it. **KPI: false-resolution acceptance rate** (unsolved complaints accepted as solved ÷ all unsolved closure attempts), measured on labelled synthetic cases.

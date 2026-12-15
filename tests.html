@@ -2,30 +2,54 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1433">
-<title>SentinelDesk checks</title>
+<meta name="color-scheme" content="light dark">
+<title>SentinelDesk · the 105 checks</title>
+<meta name="description" content="Run the 105 SentinelDesk checks live: triage rules, the closure gate, roles, SQL injection, database triggers and the audit chain.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/desk.css?v=8ad20e7436" integrity="sha384-FBsIrPE4U+PZm/pznELCEf2TEChvoOy7xHXTo4wyrU3MvBU+V0fB2F+sJ4DUNVV/">
-<script src="assets/js/guard.js?v=0436527ce7" integrity="sha384-+rorycYWsqe0dRbi8RdW1Dc22q6+nUukYqyldaYpT91R4Sn46WRA6sNqDd0EAoqb"></script>
+<link rel="stylesheet" href="assets/css/base.css?v=4bcaab87cb" integrity="sha384-ap2zbhCnZbMMAjDrb5MjrnAfQxiateCr09w+9omHJbhnTlJv48Qan8eqmECMKA2f">
+<link rel="stylesheet" href="assets/css/app.css?v=7d0ce8b5af" integrity="sha384-W3yfylPxrrDIaZIb3wYJNEzE4KKcGkhn4VOF1mft7Wg7m03VeWxPXlU8H5TL5gAT">
+<link rel="stylesheet" href="assets/css/app-fx.css?v=9dbcbf818c" integrity="sha384-1gLCAr6bLeYB3JO9RaJyVPFaTTQ47MpntMVGJ4mLWikZB68UFznOduoZeGJRSJ+B">
+<script src="assets/js/guard.js?v=2401319e67" integrity="sha384-qg5GkDayogkpSPdjacxb9ZtlYbO7dlXUW6H17A1pg16S3leWZSkBzN0t0dvzO/ya"></script>
+<link rel="stylesheet" href="assets/css/sd.css?v=7ea3ea742d" integrity="sha384-aRXi4YSXkEDNruRsscEOkeq/68yfoYFNmXNgE17M4szXqRf3sq9RSyif9Mc7biAh">
+<link rel="stylesheet" href="assets/css/sd-site.css?v=dd5bb07cd9" integrity="sha384-+/q7iadUyuAAqrUfvglpYv37c0c46P7VtMXLtu2PHFZcRx1pr08ssFLKtwGySy0J">
 </head>
-<body class="app site">
-<header class="top"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#e8452c"/><rect x="34" y="2" width="28" height="28" rx="6" fill="#f7e463"/><rect x="2" y="34" width="28" height="28" rx="6" fill="#4fc1c6"/><rect x="35.5" y="35.5" width="25" height="25" rx="5" fill="none" stroke="#4fc1c6" stroke-width="3"/></svg><span>SentinelDesk</span></a><nav class="menu"><a href="app.html">Open the app</a></nav></header>
-<main class="view stack">
-  <h1 class="page-h">Try to break it</h1>
-  <p class="lead">Each check tries to get around a rule: through the app, through the rules directly, or straight through SQL with the app bypassed. It passes only when the attempt is refused or the rule gives its documented answer. Runs on a fresh database in this tab; your demo data is not touched.</p>
-  <p id="summary" class="summary">Running…</p>
-  <div id="results" class="stack"></div>
+<body class="app" data-cursor="ring">
+<div class="atmos" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="SentinelDesk project site">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 30 H78 L100 52 V96 H22 Z"/><circle cx="84" cy="44" r="5"/><rect x="34" y="56" width="44" height="7" rx="2"/><rect x="34" y="69" width="32" height="7" rx="2"/></svg>
+    <span>SentinelDesk <b class="muted">· Velmora Pay</b></span>
+  </a>
+  <nav class="menu" aria-label="Site"><a href="index.html">Project</a><a href="app.html">Live demo</a><a class="on" href="tests.html" aria-current="page">The 105 checks</a></nav>
+</header>
+<main class="view">
+  <div class="stack">
+    <div class="page-row">
+      <div><p class="eyebrow">One file, runs in Node and here</p><h1 class="page-h big">We tried to break it 105 ways</h1></div>
+      <button class="btn primary" id="run" type="button">Run the 105 checks</button>
+    </div>
+    <p class="lead narrowp">Each check builds a fresh database with the demo data, then does something that must work, or tries something the application or the database must refuse. Your demo database is not touched.</p>
+    <div class="test-groups" id="groups"></div>
+    <section class="win">
+      <div class="win-bar"><span class="win-title">$ node tests/run-selftest.js</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="console-out term" id="out" aria-live="polite"></div>
+    </section>
+  </div>
 </main>
+<footer class="foot"><span>Runs entirely in this tab. Passwords are hashed with PBKDF2 600,000 times for every login check, so it takes a few seconds.</span><span class="foot-links"><a href="index.html">Project site</a><a href="app.html">Live demo</a></span></footer>
+<script src="assets/js/shim.js?v=8b657483a4" integrity="sha384-rrWpRnNY+aAPNkGFF5qVbP+YpbnuBBelQZG3qejnD9HN/XZh87QIT+6EqKNLIhqS"></script>
 <script src="vendor/sql-asm.js?v=c83beac167" integrity="sha384-04xICOv9QH4nIHeW9MhVi+rzSYpaWEc5wgg8nNu0tjhZAnVs2EtQj0JgwqQRDW+x"></script>
 <script src="assets/js/rules.js?v=13be592f2c" integrity="sha384-OKoNM5JnSg1tcnd84TRq3X0vXda3HMi8g7YOrmgd68/vMvecpwxtMxRgDbko/SWW"></script>
-<script src="assets/js/engine.js?v=b4c35d7ca1" integrity="sha384-odsU4iqp0gltM8toEznVEYnfLqLZAk9s+3kA5NGP6kZlYC0Sstq+V0ugWDUyRLNe"></script>
+<script src="assets/js/engine.js?v=8f3f7e2167" integrity="sha384-25rjoNkPx+APPSk8cudrpffGxa6ZADRiB5DfjBvwW5JDx7qJ0HhqsuauYXCgHRP7"></script>
 <script src="assets/js/seed.js?v=f0771e99a2" integrity="sha384-/4J3x/9n+krMPCDuofsuWuFTvOvGg1vGALuoLwdjpm7uxP9SnrgtJQ5Zn5vwph0F"></script>
 <script src="assets/js/fixtures.js?v=000c9ad810" integrity="sha384-VBQwixCXYmAPtxZuieNbJA2rsFKoIGoZSKaY2q79ujeV/UVN4ljWYKGOLliqZKnh"></script>
 <script src="assets/js/selftest.js?v=582911e783" integrity="sha384-Meis7N6TU2DWe1J58ZkS5lFCxABDfcGkq7S7IfT4DMg02BU0Yx81VPA5PlMZ0D+m"></script>
-<script src="assets/js/tests.js?v=103b4f0942" integrity="sha384-X/yWGniH7/zvdCREqeXxe/aX30QCE9RHrEEdIFCcJT3foSvsMO3T3tAmeMDTwD4n"></script>
+<script src="assets/js/tests.js?v=2db1e49e90" integrity="sha384-eS5ZAbBLRsJC8xXBkg92UkZm+kUBuccnDiUict/f0nZFxgSOfhab9sciZWRMgnvl"></script>
+<script src="assets/js/app-fx.js?v=5db50255fe" integrity="sha384-tjlCVFqvvF9iaJshtZDJLK1MxY4nE0tn9qXwfjxuys70JSkZa/G3Zb9D2Mbp8OpV"></script>
+<script src="assets/js/bg.js?v=dfb3890f54" integrity="sha384-8C1kjCjI1SuYIVIkz12WkTftAQIOWLk6Ke3oaE1MLyS9LlTRlPlOQW8KVvNjvcgl"></script>
+<script src="assets/js/cursor.js?v=eb080b7e27" integrity="sha384-YrKMKHVkvTGiUfhcZ/vkydok1E1AOsqf2/4udwjEimMwDsN1kADQ0B3kCEWOX0Gh"></script>
 </body>
 </html>

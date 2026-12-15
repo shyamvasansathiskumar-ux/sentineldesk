@@ -1,28 +1,34 @@
-/* Runs the loophole checks live in this tab, on a fresh in-memory database (the app's saved data is not touched). */
+/* Runs the 105 checks live in this tab, on a fresh in-memory database. The demo's saved data is not touched. */
 (function () {
   "use strict";
-  const out = document.getElementById("results"), sum = document.getElementById("summary");
-  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  (async () => {
+  const out = document.getElementById("out"), groups = document.getElementById("groups"), btn = document.getElementById("run");
+  const line = (cls, text) => { const p = document.createElement("p"); p.className = "term-line " + cls; p.textContent = text; out.append(p); return p; };
+  let SQL = null;
+  async function run() {
+    btn.disabled = true; btn.textContent = "Running…";
+    out.replaceChildren(); groups.replaceChildren();
     try {
-      const SQL = await window.SDEngine.loadSql("", null);
+      SQL = SQL || await window.SDEngine.loadSql("", null);
       const t0 = performance.now();
-      const groups = await window.SDSelfTest.runAll(SQL, {});
+      const res = await window.SDSelfTest.runAll(SQL, {});
       let n = 0, ok = 0;
-      for (const g of groups) {
-        const sec = el("section", "win"), bar = el("div", "win-bar"), body = el("div", "win-body");
-        const pass = g.tests.filter((t) => t.ok).length;
-        bar.append(el("h2", "win-title", g.name + ": " + pass + " of " + g.tests.length));
-        const ul = el("ul", "reasons");
+      for (const g of res) {
+        line("sec", "\n== " + g.name);
+        let f = 0;
         for (const t of g.tests) {
-          n++; if (t.ok) ok++;
-          const li = el("li"); li.append(el("span", "lv " + (t.ok ? "ok" : "block"), t.ok ? "pass" : "fail"), el("span", null, t.name + (t.ok ? "" : " → " + t.detail)));
-          ul.append(li);
+          n++; if (t.ok) ok++; else f++;
+          line(t.ok ? "ok" : "err", (t.ok ? "  PASS  " : "  FAIL  ") + t.name + (t.ok ? "" : "  ->  " + t.detail));
         }
-        body.append(ul); sec.append(bar, body); out.append(sec);
+        const card = document.createElement("div"); card.className = "tg " + (f ? "bad" : "good");
+        const s = document.createElement("strong"); s.textContent = String(g.tests.length);
+        const l = document.createElement("span"); l.textContent = g.name;
+        const m = document.createElement("small"); m.textContent = f ? f + " failed" : "all passed";
+        card.append(s, l, m); groups.append(card);
       }
-      sum.className = "summary " + (ok === n ? "good" : "bad");
-      sum.textContent = ok + " of " + n + " checks passed in " + Math.round(performance.now() - t0) + " ms.";
-    } catch (e) { sum.className = "summary bad"; sum.textContent = "Could not run: " + (e && e.message || e); }
-  })();
+      line(ok === n ? "ok big" : "err big", "\n" + ok + " of " + n + " checks passed in " + (Math.round(performance.now() - t0) / 1000).toFixed(1) + " s");
+    } catch (e) { line("err", "Could not run: " + (e && e.message || e)); }
+    btn.disabled = false; btn.textContent = "Run again";
+  }
+  btn.addEventListener("click", run);
+  setTimeout(run, 400);
 })();

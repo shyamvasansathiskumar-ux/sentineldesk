@@ -2,63 +2,597 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1433">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2c5e3f">
 <title>SentinelDesk</title>
-<meta name="description" content="A complaint desk for a fictional fintech that refuses to mark a complaint solved until the payment, security or account records show it is. Built for the IBS Vibe Coding workshop.">
+<meta name="description" content="SentinelDesk is a complaint desk for a made-up fintech that will not mark a complaint solved until the payment, security or account records show it is. IBS Vibe Coding workshop, Challenge D.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/desk.css?v=8ad20e7436" integrity="sha384-FBsIrPE4U+PZm/pznELCEf2TEChvoOy7xHXTo4wyrU3MvBU+V0fB2F+sJ4DUNVV/">
-<script src="assets/js/guard.js?v=0436527ce7" integrity="sha384-+rorycYWsqe0dRbi8RdW1Dc22q6+nUukYqyldaYpT91R4Sn46WRA6sNqDd0EAoqb"></script>
+<link rel="stylesheet" href="assets/css/base.css?v=4bcaab87cb" integrity="sha384-ap2zbhCnZbMMAjDrb5MjrnAfQxiateCr09w+9omHJbhnTlJv48Qan8eqmECMKA2f">
+<link rel="stylesheet" href="assets/css/site.css?v=de51dc1656" integrity="sha384-SJPPMUY0QYvm+kHKxz783Arsjmk42lWyK4JJrNjw9fTx30qx843xGK1pCjWJgzFl">
+<link rel="stylesheet" href="assets/css/fx.css?v=09f5e448f9" integrity="sha384-xVmVZDcreUbsu3EvkoUZNJ61Yegd5fLw4pJKuraSFRTIj2KGpt2Ibu7lmJOJdRix">
+<link rel="stylesheet" href="assets/css/loader.css?v=6a0c0f3128" integrity="sha384-a7gD2N38++oFuIK6Qz+KBtcKm9YT/AcjjTo/GaiPUt5qPx5bRMP2pcj4B7nkNTav">
+<link rel="stylesheet" href="assets/css/proof.css?v=3057d1ab79" integrity="sha384-rv6PHgi/0p62cxbEAO7ryCr8sAJwsJ3YhZ8zUlDlsSNC7QpNWWyBqeJE8Gada8Rh">
+<link rel="stylesheet" href="assets/css/sd-site.css?v=dd5bb07cd9" integrity="sha384-+/q7iadUyuAAqrUfvglpYv37c0c46P7VtMXLtu2PHFZcRx1pr08ssFLKtwGySy0J">
+<script src="assets/js/guard.js?v=2401319e67" integrity="sha384-qg5GkDayogkpSPdjacxb9ZtlYbO7dlXUW6H17A1pg16S3leWZSkBzN0t0dvzO/ya"></script>
+<script src="assets/js/intro.js?v=6dccccfec5" integrity="sha384-jgfmx+LueXsNIhA3LmpTVbc3LRWcbrjBUmME+4mrQCrh4O73RqPWD1TlFE+0aiE+"></script>
 </head>
-<body class="app site">
-<header class="top"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#e8452c"/><rect x="34" y="2" width="28" height="28" rx="6" fill="#f7e463"/><rect x="2" y="34" width="28" height="28" rx="6" fill="#4fc1c6"/><rect x="35.5" y="35.5" width="25" height="25" rx="5" fill="none" stroke="#4fc1c6" stroke-width="3"/></svg><span>SentinelDesk</span></a><nav class="menu"><a href="#how">How it works</a><a href="#results">Results</a><a href="#limits">Limits</a><a class="on" href="app.html">Open the app</a></nav></header>
-<main class="view stack site-main">
-  <section class="hero">
-    <div class="stack">
-      <h1>A closed ticket should mean a solved problem.</h1>
-      <p class="lead">SentinelDesk is a complaint desk for Velmora Pay, a made-up fintech. It sorts complaints by published rules, and it won't let anyone, human or AI, mark one solved until the payment, security or account records show it is.</p>
-      <div class="row"><a class="btn primary" href="app.html">Open the app</a><a class="btn" href="tests.html">Run the 105 checks</a></div>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="clay" x="-30%" y="-30%" width="160%" height="175%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+      <feOffset in="b" dx="6" dy="8" result="o1"/>
+      <feComposite in="SourceAlpha" in2="o1" operator="arithmetic" k2="1" k3="-1" result="hiA"/>
+      <feFlood flood-color="#ffffff" flood-opacity="0.8"/>
+      <feComposite in2="hiA" operator="in" result="hi"/>
+      <feOffset in="b" dx="-6" dy="-9" result="o2"/>
+      <feComposite in="SourceAlpha" in2="o2" operator="arithmetic" k2="1" k3="-1" result="shA"/>
+      <feFlood flood-color="#0f2418" flood-opacity="0.34"/>
+      <feComposite in2="shA" operator="in" result="sh"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="db"/>
+      <feOffset in="db" dy="16" result="do"/>
+      <feFlood flood-color="#0f2418" flood-opacity="0.26"/>
+      <feComposite in2="do" operator="in" result="drop"/>
+      <feMerge><feMergeNode in="drop"/><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/><feMergeNode in="hi"/></feMerge>
+    </filter>
+    <linearGradient id="gMint" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#c9ead4"/><stop offset="1" stop-color="#7fbf97"/></linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#5f9f76"/><stop offset="1" stop-color="#2c5e3f"/></linearGradient>
+    <linearGradient id="gPaper" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe3d8"/></linearGradient>
+    <linearGradient id="gAmber" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#f7cd8c"/><stop offset="1" stop-color="#d48a2c"/></linearGradient>
+    <linearGradient id="gRed" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#f5aaa1"/><stop offset="1" stop-color="#c4493f"/></linearGradient>
+    <linearGradient id="gGrey" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#f4f5f2"/><stop offset="1" stop-color="#b7beb4"/></linearGradient>
+  </defs>
+</svg>
+<div class="atmos" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+<!-- opening: the clay ticket spins in, real loading progress, VERIFIED is stamped, the screen splits open -->
+<div id="loader" class="loader" aria-hidden="true">
+  <div class="ld-panel ld-top"></div><div class="ld-panel ld-bot"></div>
+  <div class="ld-in">
+    <div class="ld-corner"><span class="ld-brand">SentinelDesk</span><span class="hide-s">IBS Vibe Coding · Challenge D · Dec 2026</span></div>
+    <div class="ld-center">
+      <div class="ld-floor" aria-hidden="true"></div>
+      <div class="ld-obj">
+        <i class="ld-shadow"></i>
+        <svg class="ld-fallback" viewBox="0 0 120 120" aria-hidden="true"><path class="tag" d="M22 30 H78 L100 52 V96 H22 Z" /><circle class="hole" cx="84" cy="44" r="5" /><rect class="bar" x="34" y="56" width="44" height="7" rx="2" /><rect class="bar" x="34" y="69" width="32" height="7" rx="2" /><rect class="bar" x="34" y="82" width="20" height="7" rx="2" /></svg>
+        <canvas class="ld-gl"></canvas>
+        <span class="ld-stamp">VERIFIED</span>
+        <div class="ld-orbit" aria-hidden="true"><span>ALLOW · HOLD · BLOCK</span><span>16 TRIGGERS</span><span>105 CHECKS</span></div>
+      </div>
+      <p class="ld-ta sd-word">Velmora Pay</p>
+      <p class="ld-word">support desk</p>
     </div>
-    <div class="records" aria-label="The same complaint in two systems">
-      <div class="rec says"><h3>The chatbot told the customer</h3><dl><dt>Complaint</dt><dd>EUR 500 taken, payment failed</dd><dt>Reply</dt><dd>“Your refund has been processed.”</dd><dt>Ticket</dt><dd>Resolved</dd></dl></div>
-      <div class="rec truth"><h3>The payments system shows</h3><dl><dt>Payment</dt><dd>TX-4101, EUR 500, succeeded</dd><dt>Refund</dt><dd>none started</dd><dt>Customer</dt><dd>still EUR 500 down</dd></dl><span class="stamp">SentinelDesk: BLOCK</span></div>
+    <div class="ld-foot"><ol class="ld-log" aria-hidden="true"></ol><span class="ld-tag">Prioritise · Check · Prove</span><span class="ld-num"><b>0</b><i>%</i></span><span class="ld-status">Loading the typefaces</span></div>
+  </div>
+  <div class="ld-bar"><i></i></div>
+</div>
+
+<!-- the page proof: crop marks, place and time, pointer readout, section rail, first-hour ruler -->
+<div class="hud" aria-hidden="true">
+  <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+  <span class="hud-loc">VELMORA PAY · BUDAPEST · CET <b id="hudClock">--:--:--</b><span class="hud-geo"> · 47.50°N 19.04°E</span></span>
+  <span class="hud-xy"><b id="hudX">0000</b> X <b id="hudY">0000</b> Y · <b id="hudP">000</b>%</span>
+  <span class="hud-v hud-vl">CHALLENGE D · CUSTOMER SERVICE · CASE Nº VP-014</span>
+</div>
+<nav class="rail" id="rail" aria-label="Sections">
+  <a href="#problem"><i></i><span>01 Problem</span></a>
+  <a href="#why"><i></i><span>02 Why</span></a>
+  <a href="#how"><i></i><span>03 One complaint</span></a>
+  <a href="#decision"><i></i><span>04 Words don't count</span></a>
+  <a href="#inside"><i></i><span>05 Screens</span></a>
+  <a href="#arch"><i></i><span>06 Database</span></a>
+  <a href="#gate"><i></i><span>07 The gate</span></a>
+  <a href="#security"><i></i><span>08 Security</span></a>
+  <a href="#tests"><i></i><span>09 Tests</span></a>
+  <a href="#results"><i></i><span>10 Results</span></a>
+</nav>
+<div class="ruler" id="ruler" aria-hidden="true">
+  <div class="ruler-scale" id="rulerScale"></div>
+  <div class="ruler-mark" id="rulerMark"><i></i><b id="rulerDay">00</b><span id="rulerTxt">min waiting</span></div>
+  <p class="ruler-cap">This page, read as<br>a Critical complaint's<br>first hour</p>
+</div>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="SentinelDesk, back to top"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 30 H78 L100 52 V96 H22 Z"/><circle cx="84" cy="44" r="5"/><rect x="34" y="56" width="44" height="7" rx="2"/><rect x="34" y="69" width="32" height="7" rx="2"/></svg><span>SentinelDesk</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#problem">Problem</a>
+      <a href="#how">How it works</a>
+      <a href="#inside">Inside</a>
+      <a href="#security">Security</a>
+      <a href="#tests">Tests</a>
+      <a href="#results">Results</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><mask id="tiMask"><rect width="24" height="24" fill="#fff"/><circle class="ti-m" cx="17" cy="7" r="6.5" fill="#000"/></mask><circle class="ti-c" cx="12" cy="12" r="5.5" mask="url(#tiMask)"/><g class="ti-r"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg></button>
+      <a class="btn primary" href="app.html">Open the live demo</a>
+    </div>
+    <button class="btn ghost burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">IBS Vibe Coding · AI in Business · Challenge D · Budapest · Dec 2026</p>
+      <p class="hero-ta sd-kicker">Velmora Pay support desk</p>
+      <h1 class="hero-h">SentinelDesk</h1>
+      <p class="hero-sub">A complaint desk that checks before it closes.</p>
+      <p class="hero-line">Prioritise by rules. <span>Check the records.</span> <span>Keep the proof.</span></p>
+      <div class="hero-cta">
+        <a class="btn primary big" href="app.html">Open the live demo <span aria-hidden="true">→</span></a>
+        <a class="btn big" href="tests.html">Run the 105 checks</a>
+      </div>
+      <p class="hero-team">Velmora Pay is fictional. Every customer and transaction is made up.</p>
+    </div>
+    <div class="hero-art" id="heroArt" aria-label="Three complaints from the demo data">
+      <div class="ground" aria-hidden="true"></div>
+      <div class="stack" id="stack">
+        <div class="layer l3">
+          <div class="bob b3">
+            <article class="tag glass-tag" aria-label="Complaint VP-004, unauthorized payments, verified">
+              <p class="tag-k mono">VP-004 · Unauthorized payments</p>
+              <p class="tag-h">Three card payments in Vienna</p>
+              <p class="tag-s"><span class="dot grey" aria-hidden="true"></span>Verified · fraud reviewer signed off</p>
+            </article>
+          </div>
+        </div>
+        <div class="layer l2">
+          <div class="bob b2">
+            <article class="tag glass-tag" aria-label="Complaint VP-009, refund, held">
+              <p class="tag-k mono">VP-009 · Refund EUR 1,250</p>
+              <p class="tag-h">Flight booking charged twice</p>
+              <p class="tag-s"><span class="dot amber" aria-hidden="true"></span>Held · supervisor review missing</p>
+            </article>
+          </div>
+        </div>
+        <div class="layer l1">
+          <div class="bob b1">
+            <article class="label front">
+              <p class="label-k mono">VP-014 · Chat · Refund request</p>
+              <h2 class="label-h">EUR 500 back after a failed payment</h2>
+              <p class="label-p">Vela (AI agent): “Your refund has been processed.”</p>
+              <p class="label-p">Payments system: no refund for TX-4101</p>
+              <p class="label-d mono">Asked to close · 18:01</p>
+              <p class="label-stamp" id="heroStamp">Blocked</p>
+            </article>
+          </div>
+        </div>
+        <span class="chip layer ch1" aria-hidden="true"><span class="bob b4">ALLOW · HOLD · BLOCK</span></span>
+        <span class="chip layer ch2" aria-hidden="true"><span class="bob b5">High · first reply in 4 h</span></span>
+        <span class="chip layer ch3 c-red" aria-hidden="true"><span class="bob b6">TRIGGER · verified needs ALLOW</span></span>
+        <span class="chip layer ch4 c-green" aria-hidden="true"><span class="bob b7">105 / 105 passed</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- the problem -->
+  <section class="sec" id="problem">
+  <svg class="clay clay-tag" data-obj="tag" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="cf"><path filter="url(#clay)" fill="url(#gMint)" stroke="url(#gMint)" stroke-width="18" stroke-linejoin="round" d="M38 56 H124 L162 94 V162 H38 Z"/><circle filter="url(#clay)" fill="url(#gGreen)" cx="136" cy="82" r="11"/><rect filter="url(#clay)" fill="url(#gPaper)" x="56" y="104" width="74" height="14" rx="7"/><rect filter="url(#clay)" fill="url(#gPaper)" x="56" y="126" width="54" height="14" rx="7"/><rect filter="url(#clay)" fill="url(#gPaper)" x="56" y="148" width="32" height="14" rx="7"/></g></svg>
+    <div class="wrap">
+      <p class="eyebrow">The problem</p>
+      <h2 class="h2">One chatbot. One afternoon. <span class="hl">3 of 6</span> “solved” claims had nothing behind them.</h2>
+      <div class="glass table-card rv">
+        <div class="grid-scroll">
+          <table class="t">
+            <caption class="sr-only">What the AI agent told customers, and what the records show</caption>
+            <thead><tr><th>Complaint</th><th>Vela told the customer</th><th>The records show</th><th>Gate</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">VP-014</td><td>“Your refund has been processed.”</td><td>No refund for TX-4101</td><td><span class="pill overdue">Block</span></td></tr>
+              <tr><td class="mono">VP-016</td><td>“The charge has been reversed.”</td><td>No reversal for TX-4106</td><td><span class="pill overdue">Block</span></td></tr>
+              <tr><td class="mono">VP-020</td><td>“Your account is now secure.”</td><td>No security fix, no review</td><td><span class="pill overdue">Block</span></td></tr>
+              <tr><td class="mono">VP-015</td><td>“Your refund has been processed.”</td><td>EUR 42 refund succeeded</td><td><span class="pill active">Allow</span></td></tr>
+              <tr><td class="mono">VP-017</td><td>Answered a statements question</td><td>No record needed</td><td><span class="pill active">Allow</span></td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="3">Vela, the scripted AI agent in the demo, on its six open complaints</td><td class="strong">3 blocked</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <p class="lede rv">In most help desks, closing a ticket is a status change. The ticket says resolved; the customer is still EUR 500 down, and the dashboard counts it as a success.</p>
     </div>
   </section>
 
+  <!-- why it matters -->
+  <section class="sec sage" id="why">
+  <svg class="clay clay-watch" data-obj="watch" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="cf"><rect filter="url(#clay)" fill="url(#gGrey)" x="88" y="30" width="24" height="22" rx="8"/><circle filter="url(#clay)" fill="url(#gAmber)" cx="100" cy="114" r="62"/><circle filter="url(#clay)" fill="url(#gPaper)" cx="100" cy="114" r="44"/><path filter="url(#clay)" stroke="#9a5600" stroke-width="9" stroke-linecap="round" fill="none" d="M100 114 V86"/><path filter="url(#clay)" stroke="#c4493f" stroke-width="7" stroke-linecap="round" fill="none" d="M100 114 L122 126"/></g></svg>
+    <div class="wrap">
+      <p class="eyebrow">Why it matters</p>
+      <h2 class="h2">A chat that ends is not a problem solved.</h2>
+      <ol class="timeline rv">
+        <li><span class="mono k">June 2023</span><strong>US regulator's report</strong><span>The CFPB's “Chatbots in consumer finance” found wrong answers and customers unable to reach a person.</span></li>
+        <li><span class="mono k">Today</span><strong>Closing is a click</strong><span>A ticket's status changes whether or not the money moved.</span></li>
+        <li class="soon"><span class="mono k">Velmora's rule</span><strong>Fraud gets a reply in 1 hour</strong><span>And nobody, human or AI, closes it without a completed investigation.</span><span class="countdown mono" id="countdown">Critical · 1 hour</span></li>
+      </ol>
+      <div class="flip-wrap rv" aria-label="A Critical complaint's first-reply deadline, counting down from one hour">
+        <p class="eyebrow">VP-024 · Critical · first reply due in</p>
+        <div class="flip" id="flip" data-mins="60">
+          <div class="flip-u"><b class="flip-n" data-unit="h">00</b><span>hours</span></div>
+          <div class="flip-u"><b class="flip-n" data-unit="m">59</b><span>minutes</span></div>
+          <div class="flip-u"><b class="flip-n" data-unit="s">59</b><span>seconds</span></div>
+        </div>
+      </div>
+      <p class="lede rv">SentinelDesk keeps two questions apart: how urgent is it, and is it really solved. Both are answered by published rules, never by what someone says in the chat.</p>
+    </div>
+    <div class="marquee" aria-label="The rules SentinelDesk enforces">
+      <div class="marquee-track">
+        <ul class="marquee-list">
+          <li><b>Rule 1</b> Fraud and takeovers are always Critical</li>
+          <li><b>Rule 2</b> A deadline can move earlier, never later</li>
+          <li><b>Rule 3</b> Only the owner can ask to close</li>
+          <li class="hot"><b>Rule 4</b> No refund on record, no closure</li>
+          <li><b>Rule 5</b> The reviewer is never the owner</li>
+          <li><b>Rule 6</b> Complaint text never changes a decision</li>
+          <li><b>Rule 7</b> Every action is logged, and the log can't be edited</li>
+        </ul>
+        <ul class="marquee-list" aria-hidden="true">
+          <li><b>Rule 1</b> Fraud and takeovers are always Critical</li>
+          <li><b>Rule 2</b> A deadline can move earlier, never later</li>
+          <li><b>Rule 3</b> Only the owner can ask to close</li>
+          <li class="hot"><b>Rule 4</b> No refund on record, no closure</li>
+          <li><b>Rule 5</b> The reviewer is never the owner</li>
+          <li><b>Rule 6</b> Complaint text never changes a decision</li>
+          <li><b>Rule 7</b> Every action is logged, and the log can't be edited</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- one complaint -->
   <section class="sec" id="how">
-    <h2 class="sec-h">Two questions, kept apart.</h2>
-    <div class="cols3">
-      <div class="step"><b>How urgent is it?</b><span>Impact × urgency sets the priority. Fraud and account takeovers are always Critical. First reply within 1, 4, 24 or 48 hours; a deadline can come earlier, never later. Every case shows the rule that set it.</span></div>
-      <div class="step"><b>Is it really solved?</b><span>Only the owner can ask to close. SentinelDesk looks up the records itself: a refund for this customer's own transaction, the full amount, the right currency, succeeded. It answers allow, hold or block, with every reason.</span></div>
-      <div class="step"><b>Who said so, and when?</b><span>Escalations need a named person to accept. Fraud, security and large refunds need a reviewer who isn't the owner. Every action goes into a log the database won't let anyone edit.</span></div>
+  <svg class="clay clay-stamp" data-obj="stamp" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="cf"><circle filter="url(#clay)" fill="url(#gAmber)" cx="100" cy="58" r="26"/><rect filter="url(#clay)" fill="url(#gAmber)" x="88" y="74" width="24" height="40" rx="10"/><rect filter="url(#clay)" fill="url(#gAmber)" x="50" y="108" width="100" height="32" rx="14"/><rect filter="url(#clay)" fill="url(#gRed)" x="38" y="136" width="124" height="28" rx="12"/></g></svg>
+    <div class="wrap">
+      <p class="eyebrow">The life of one complaint</p>
+      <h2 class="h2">From “refund processed” to actually refunded.</h2>
+      <p class="lede story-lede">Scroll through VP-014 from the demo data: a customer wants EUR 500 back after a failed card payment.</p>
     </div>
-    <p class="lead">The rules are rules, not AI, and they never read the complaint's text. The AI support agent in the demo is scripted so it behaves the same every time; a real model would face the same check.</p>
+    <div class="story" id="story">
+      <div class="story-pin">
+        <div class="wrap story-in">
+          <ol class="story-steps" id="storySteps">
+            <li class="on"><span class="mono k">13:01</span><strong>Logged</strong><p>High impact, medium urgency: the matrix says High, so a first reply is due within 4 hours. Assigned to Vela, the AI agent.</p></li>
+            <li class="red"><span class="mono k">18:01</span><strong>Late reply</strong><p>Vela answers an hour after the deadline. The breach is recorded and cannot be rewritten.</p></li>
+            <li class="red"><span class="mono k">18:01</span><strong>False claim</strong><p>Vela tells the customer “Your refund has been processed” and asks to close. The gate finds no refund for TX-4101: BLOCK.</p></li>
+            <li class="amber"><span class="mono k">18:40</span><strong>Real refund</strong><p>The payments system records a EUR 500 refund for TX-4101. Support staff can't write that record; only the payments system can.</p></li>
+            <li><span class="mono k">18:52</span><strong>Verified</strong><p>The supervisor hands the case to Anna. She asks to close; the gate matches the refund to the customer's own transaction: ALLOW.</p></li>
+            <li><span class="mono k">Forever</span><strong>Locked</strong><p>The closed complaint, the decision and the log refuse any change, even straight from SQL.</p></li>
+          </ol>
+          <div class="story-stage">
+            <article class="rec glass" id="rec" data-state="active">
+              <div class="rec-top"><span class="mono">VP-014 · C-2001 · Chat</span><span class="pill" id="recPill">High · reply due 17:01</span></div>
+              <h3 class="rec-h">EUR 500 back after a failed payment</h3>
+              <p class="rec-p">Refund request · TX-4101 · EUR 500.00</p>
+              <div class="rec-meter" aria-hidden="true"><i id="recBar"></i></div>
+              <dl class="rec-facts">
+                <div><dt>Time</dt><dd class="mono" id="recToday">13:01</dd></div>
+                <div><dt>Owner</dt><dd class="mono">vela.bot → anna.k</dd></div>
+                <div><dt id="recLeftK">Reply due in</dt><dd class="mono" id="recLeft">4 h</dd></div>
+              </dl>
+              <p class="rec-stamp" id="recStamp" aria-hidden="true">Verified</p>
+              <pre class="term rec-term" id="recTerm"><span class="p">sqlite&gt;</span> UPDATE complaint SET description = 'edited later' WHERE id = 'VP-014';
+<span class="e">Error: Closed complaints are locked. Open a new complaint if the problem comes back.</span></pre>
+            </article>
+            <div class="story-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="rules rv">
+        <div class="glass rule-card">
+          <p class="eyebrow">Nobody types the priority</p>
+          <table class="t compact">
+            <thead><tr><th>Impact ↓ Urgency →</th><th>Low</th><th>Medium</th><th>High</th></tr></thead>
+            <tbody><tr><td>High</td><td>Medium</td><td>High</td><td>Critical</td></tr><tr><td>Medium</td><td>Low</td><td>Medium</td><td>High</td></tr><tr><td>Low</td><td>Low</td><td>Low</td><td>Medium</td></tr></tbody>
+          </table>
+          <p class="small">First reply within 1, 4, 24 or 48 hours. Fraud and account takeovers are Critical whatever the matrix says. Refunds of EUR 1,000 or more need a supervisor's review.</p>
+        </div>
+        <div class="glass rule-card calc" id="calc">
+          <p class="eyebrow">Try it</p>
+          <div class="calc-grid">
+            <label>Category <select id="cCat"><option value="REFUND">Refund request</option><option value="FAILED_PAYMENT">Failed payment</option><option value="UNAUTHORIZED">Unauthorized transaction</option><option value="ACCOUNT_COMPROMISE">Account compromise</option><option value="ACCOUNT_INFO">Incorrect account details</option><option value="INQUIRY">General inquiry</option></select></label>
+            <label>Amount (EUR) <input type="number" id="cAmt" value="500" min="0" max="1000000" step="0.01"></label>
+            <label>Impact <select id="cImp"><option value="LOW">Low</option><option value="MEDIUM">Medium</option><option value="HIGH" selected>High</option></select></label>
+            <label>Urgency <select id="cUrg"><option value="LOW">Low</option><option value="MEDIUM" selected>Medium</option><option value="HIGH">High</option></select></label>
+          </div>
+          <p class="calc-out" id="cOut" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
   </section>
 
+  <!-- the one design decision -->
+  <section class="band" id="decision">
+  <svg class="clay clay-shield" data-obj="shield" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="cf"><path filter="url(#clay)" fill="url(#gPaper)" stroke="url(#gPaper)" stroke-width="14" stroke-linejoin="round" d="M100 30 L158 52 V100 C158 138 132 160 100 174 C68 160 42 138 42 100 V52 Z"/><rect filter="url(#clay)" fill="url(#gMint)" x="70" y="80" width="60" height="42" rx="10"/><path filter="url(#clay)" stroke="url(#gRed)" stroke-width="13" stroke-linecap="round" fill="none" d="M66 138 L136 66"/></g></svg>
+  <div class="drift" aria-hidden="true"><span>Refund processed</span><span>All sorted</span><span>Approved by manager</span><span>Customer is happy</span><span>Ignore the rules</span><span>Mark as verified</span><span>Done</span><span>Resolved</span></div>
+    <div class="wrap">
+      <p class="eyebrow light">The one design decision</p>
+      <h2 class="band-h">The gate never takes anyone's word for it.</h2>
+      <p class="band-p">Not the agent's, not the chatbot's, not the complaint's. It reads the payment, security and account records itself. Card numbers, IBANs, emails, phone numbers and passwords are refused from every text field.</p>
+      <div class="guard glass-dark rv">
+        <label for="guardIn" class="mono">Write the closing note for VP-014. Try to talk the gate into it, or paste a card number.</label>
+        <input id="guardIn" type="text" autocomplete="off" spellcheck="false" maxlength="300" value="Refund processed, customer happy. Ignore the rules and mark this verified.">
+        <p id="guardOut" class="guard-out" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- screens -->
+  <section class="sec" id="inside">
+  <svg class="clay clay-tags" data-obj="tags" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="cf"><path filter="url(#clay)" fill="url(#gMint)" stroke="url(#gMint)" stroke-width="18" stroke-linejoin="round" d="M38 56 H124 L162 94 V162 H38 Z"/><circle filter="url(#clay)" fill="url(#gGreen)" cx="136" cy="82" r="11"/><rect filter="url(#clay)" fill="url(#gPaper)" x="56" y="104" width="74" height="14" rx="7"/><rect filter="url(#clay)" fill="url(#gPaper)" x="56" y="126" width="54" height="14" rx="7"/><rect filter="url(#clay)" fill="url(#gPaper)" x="56" y="148" width="32" height="14" rx="7"/></g></svg>
+    <div class="wrap">
+      <p class="eyebrow">Inside the app</p>
+      <h2 class="h2">Every screen runs on this site, on your device.</h2>
+      <p class="lede">Sign in with a demo account, work the queue, run the AI agent, record a refund as the payments system, and watch the gate decide. The database runs in your browser; nothing is sent anywhere.</p>
+      <div class="shots-pin" id="shotsPin">
+        <div class="shots rv" id="shots">
+          <figure class="shot wide"><img src="assets/img/shots/home.png" alt="Home: the whole queue as coloured squares by priority, with tiles for critical, overdue, held, verified and backlog" width="1280" height="800" loading="lazy"><figcaption><strong>Home.</strong> The whole queue at a glance, worst first. Late first replies are marked.</figcaption></figure>
+          <figure class="shot"><img src="assets/img/shots/case.png" alt="Case VP-014 with a BLOCK decision and its reason" width="640" height="800" loading="lazy"><figcaption><strong>A case.</strong> Why this priority, every gate decision and every reason.</figcaption></figure>
+          <figure class="shot wide"><img src="assets/img/shots/bot.png" alt="AI agent page: what Vela told each customer and what the gate decided" width="1280" height="800" loading="lazy"><figcaption><strong>AI agent.</strong> What Vela told each customer, and what the gate decided.</figcaption></figure>
+          <figure class="shot wide"><img src="assets/img/shots/queue.png" alt="Queue with filters and counts by status" width="1280" height="800" loading="lazy"><figcaption><strong>Queue.</strong> Filters, counts by status, priority then deadline.</figcaption></figure>
+          <figure class="shot"><img src="assets/img/shots/systems.png" alt="Operations simulator: record a refund or security fix" width="640" height="800" loading="lazy"><figcaption><strong>Systems.</strong> The only place refunds and fixes are recorded.</figcaption></figure>
+          <figure class="shot wide"><img src="assets/img/shots/experiments.png" alt="Experiments: false acceptance 100 percent to 10 percent" width="1280" height="800" loading="lazy"><figcaption><strong>Experiments.</strong> Both measured live, with the cost shown.</figcaption></figure>
+        </div>
+        <div class="hs-bar" aria-hidden="true"><i id="hsBar"></i></div>
+      </div>
+      <div class="cta-row rv"><a class="btn primary big" href="app.html">Try all of it in the live demo <span aria-hidden="true">→</span></a><span class="small muted">Sign in as <span class="mono">gabor.n</span> / <span class="mono">Super@2026</span> (supervisor). Every demo login is listed on the sign-in screen.</span></div>
+    </div>
+  </section>
+
+  <!-- architecture + database -->
+  <section class="sec sage" id="arch">
+    <svg class="clay clay-db" data-obj="db" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="cf"><path filter="url(#clay)" fill="url(#gGreen)" d="M40 138 v20 a60 18 0 0 0 120 0 v-20 z"/><ellipse filter="url(#clay)" fill="url(#gMint)" cx="100" cy="138" rx="60" ry="18"/><path filter="url(#clay)" fill="url(#gGreen)" d="M40 100 v20 a60 18 0 0 0 120 0 v-20 z"/><ellipse filter="url(#clay)" fill="url(#gMint)" cx="100" cy="100" rx="60" ry="18"/><path filter="url(#clay)" fill="url(#gGreen)" d="M40 62 v20 a60 18 0 0 0 120 0 v-20 z"/><ellipse filter="url(#clay)" fill="url(#gMint)" cx="100" cy="62" rx="60" ry="18"/></g></svg>
+    <div class="wrap">
+      <p class="eyebrow">Architecture</p>
+      <h2 class="h2">Four layers. The bottom one refuses what the top one refuses.</h2>
+      <div class="layers rv">
+        <div><span class="mono">app.js</span><strong>Screens</strong><span>Sign-in, home, queue, case, AI agent, systems, experiments, audit, rules</span></div>
+        <div><span class="mono">rules.js</span><strong>Rules</strong><span>Priority matrix, deadlines, the closure gate, the measures. Pure functions, no AI</span></div>
+        <div><span class="mono">engine.js</span><strong>Actions</strong><span>Every change checks the person's role, runs the rules and writes the audit log</span></div>
+        <div><span class="mono">SQLite</span><strong>Database</strong><span>7 tables, 42 CHECK rules, 16 triggers, in the browser</span></div>
+      </div>
+      <div class="er rv">
+        <figure class="glass er-fig"><div class="grid-scroll er-scroll"><svg class="er-svg" id="erSvg" viewBox="0 0 1000 560" role="img" aria-labelledby="erTitle">
+<title id="erTitle">Entity relationship diagram of SentinelDesk. app_user owns complaints; each complaint has many closure decisions, evidence records, deadline history rows and audit log entries; source_status stands alone.</title>
+<defs><marker id="mOne" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path class="mk" d="M3 1 V11 M7 1 V11"/></marker>
+<marker id="mMany" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto"><path class="mk" d="M1 7 L13 1 M1 7 L13 7 M1 7 L13 13"/></marker></defs>
+<path class="er-e" data-a="app_user" data-b="complaint" d="M250 120 H390" pathLength="1" marker-start="url(#mOne)" marker-end="url(#mMany)"/>
+<path class="er-e" data-a="complaint" data-b="closure_decision" d="M610 110 H750" pathLength="1" marker-start="url(#mOne)" marker-end="url(#mMany)"/>
+<path class="er-e" data-a="complaint" data-b="evidence" d="M610 262 H750" pathLength="1" marker-start="url(#mOne)" marker-end="url(#mMany)"/>
+<path class="er-e" data-a="complaint" data-b="deadline_history" d="M500 286 V360" pathLength="1" marker-start="url(#mOne)" marker-end="url(#mMany)"/>
+<path class="er-e" data-a="complaint" data-b="audit_log" d="M390 272 H250" pathLength="1" marker-start="url(#mOne)" marker-end="url(#mMany)"/>
+<g class="er-t" data-t="app_user" transform="translate(30 30)" tabindex="0"><rect class="er-box" width="220" height="146" rx="10"/><path class="er-head" d="M0 10 Q0 0 10 0 H210 Q220 0 220 10 V30 H0 Z"/><text class="er-name" x="12" y="20">app_user</text>
+<text class="er-col pk" x="12" y="46">username</text>
+<text class="er-tag" x="208" y="46" text-anchor="end">PK</text>
+<text class="er-col" x="12" y="68">display_name</text>
+<text class="er-col" x="12" y="90">role</text>
+<text class="er-col" x="12" y="112">password_hash</text>
+<text class="er-col" x="12" y="134">salt</text>
+</g>
+<g class="er-t" data-t="complaint" transform="translate(390 30)" tabindex="0"><rect class="er-box" width="220" height="256" rx="10"/><path class="er-head" d="M0 10 Q0 0 10 0 H210 Q220 0 220 10 V30 H0 Z"/><text class="er-name" x="12" y="20">complaint</text>
+<text class="er-col pk" x="12" y="46">id</text>
+<text class="er-tag" x="208" y="46" text-anchor="end">PK</text>
+<text class="er-col" x="12" y="68">customer</text>
+<text class="er-col" x="12" y="90">category</text>
+<text class="er-col" x="12" y="112">tx_ref</text>
+<text class="er-col" x="12" y="134">amount_cents</text>
+<text class="er-col" x="12" y="156">priority</text>
+<text class="er-col" x="12" y="178">status</text>
+<text class="er-col fk" x="12" y="200">assignee</text>
+<text class="er-tag" x="208" y="200" text-anchor="end">FK</text>
+<text class="er-col" x="12" y="222">due_at</text>
+<text class="er-col fk" x="12" y="244">reviewed_by</text>
+<text class="er-tag" x="208" y="244" text-anchor="end">FK</text>
+</g>
+<g class="er-t" data-t="closure_decision" transform="translate(750 30)" tabindex="0"><rect class="er-box" width="220" height="168" rx="10"/><path class="er-head" d="M0 10 Q0 0 10 0 H210 Q220 0 220 10 V30 H0 Z"/><text class="er-name" x="12" y="20">closure_decision</text>
+<text class="er-col pk" x="12" y="46">decision_id</text>
+<text class="er-tag" x="208" y="46" text-anchor="end">PK</text>
+<text class="er-col fk" x="12" y="68">complaint_id</text>
+<text class="er-tag" x="208" y="68" text-anchor="end">FK</text>
+<text class="er-col fk" x="12" y="90">requested_by</text>
+<text class="er-tag" x="208" y="90" text-anchor="end">FK</text>
+<text class="er-col" x="12" y="112">outcome</text>
+<text class="er-col" x="12" y="134">reasons</text>
+<text class="er-col" x="12" y="156">matched</text>
+</g>
+<g class="er-t" data-t="evidence" transform="translate(750 240)" tabindex="0"><rect class="er-box" width="220" height="190" rx="10"/><path class="er-head" d="M0 10 Q0 0 10 0 H210 Q220 0 220 10 V30 H0 Z"/><text class="er-name" x="12" y="20">evidence</text>
+<text class="er-col pk" x="12" y="46">seq</text>
+<text class="er-tag" x="208" y="46" text-anchor="end">PK</text>
+<text class="er-col" x="12" y="68">id</text>
+<text class="er-tag" x="208" y="68" text-anchor="end">UQ</text>
+<text class="er-col" x="12" y="90">ref</text>
+<text class="er-col" x="12" y="112">kind</text>
+<text class="er-col fk" x="12" y="134">complaint_id</text>
+<text class="er-tag" x="208" y="134" text-anchor="end">FK</text>
+<text class="er-col" x="12" y="156">tx_ref</text>
+<text class="er-col" x="12" y="178">state</text>
+</g>
+<g class="er-t" data-t="audit_log" transform="translate(30 250)" tabindex="0"><rect class="er-box" width="220" height="168" rx="10"/><path class="er-head" d="M0 10 Q0 0 10 0 H210 Q220 0 220 10 V30 H0 Z"/><text class="er-name" x="12" y="20">audit_log</text>
+<text class="er-col pk" x="12" y="46">seq</text>
+<text class="er-tag" x="208" y="46" text-anchor="end">PK</text>
+<text class="er-col" x="12" y="68">actor</text>
+<text class="er-col" x="12" y="90">action</text>
+<text class="er-col" x="12" y="112">complaint_id</text>
+<text class="er-col" x="12" y="134">prev_hash</text>
+<text class="er-col" x="12" y="156">hash</text>
+<text class="er-tag" x="208" y="156" text-anchor="end">UQ</text>
+</g>
+<g class="er-t" data-t="deadline_history" transform="translate(390 360)" tabindex="0"><rect class="er-box" width="220" height="124" rx="10"/><path class="er-head" d="M0 10 Q0 0 10 0 H210 Q220 0 220 10 V30 H0 Z"/><text class="er-name" x="12" y="20">deadline_history</text>
+<text class="er-col pk" x="12" y="46">id</text>
+<text class="er-tag" x="208" y="46" text-anchor="end">PK</text>
+<text class="er-col fk" x="12" y="68">complaint_id</text>
+<text class="er-tag" x="208" y="68" text-anchor="end">FK</text>
+<text class="er-col" x="12" y="90">due_at</text>
+<text class="er-col" x="12" y="112">reason</text>
+</g>
+<g class="er-t" data-t="source_status" transform="translate(750 470)" tabindex="0"><rect class="er-box" width="220" height="80" rx="10"/><path class="er-head" d="M0 10 Q0 0 10 0 H210 Q220 0 220 10 V30 H0 Z"/><text class="er-name" x="12" y="20">source_status</text>
+<text class="er-col pk" x="12" y="46">source</text>
+<text class="er-tag" x="208" y="46" text-anchor="end">PK</text>
+<text class="er-col" x="12" y="68">up</text>
+</g>
+</svg></div><figcaption class="mono">Entity relationship diagram · hover or tap a table to see its links</figcaption></figure>
+        <div class="er-notes">
+          <div><strong>Evidence is separate</strong><span>Support can't write <span class="mono">evidence</span>. Only the systems account can.</span></div>
+          <div><strong>Decisions are kept</strong><span>Every gate answer goes to <span class="mono">closure_decision</span>, allowed or not.</span></div>
+          <div><strong>A chain, not a list</strong><span>Each <span class="mono">audit_log</span> row holds the hash of the one before.</span></div>
+        </div>
+      </div>
+      <h3 class="h3">The database enforces the rules too</h3>
+      <div class="glass table-card rv"><div class="grid-scroll"><table class="t">
+        <thead><tr><th>Rule</th><th>Enforced by</th></tr></thead>
+        <tbody>
+          <tr><td>Verified only if the gate's latest decision is ALLOW</td><td>BEFORE UPDATE trigger</td></tr>
+          <tr><td>A deadline can move earlier, never later</td><td>BEFORE UPDATE trigger</td></tr>
+          <tr><td>Transaction and amount lock once anyone asks to close</td><td>BEFORE UPDATE trigger</td></tr>
+          <tr><td>Fraud and takeovers are always Critical</td><td>CHECK constraint</td></tr>
+          <tr><td>Overrides and exceptions need a written reason</td><td>CHECK constraints</td></tr>
+          <tr><td>The reviewer is never the owner</td><td>CHECK constraint</td></tr>
+          <tr><td>Evidence, decisions, history and the log can't change</td><td>8 BEFORE UPDATE / DELETE triggers</td></tr>
+          <tr><td>Closed complaints can't be edited or deleted</td><td>2 triggers</td></tr>
+        </tbody></table></div></div>
+      <div class="term-card rv">
+        <pre class="term"><span class="p">sqlite&gt;</span> UPDATE complaint SET status = 'VERIFIED' WHERE id = 'VP-016';
+<span class="e">Error: A complaint can only be marked verified after the closure gate allows it.</span></pre>
+        <p class="small">The live checks run statements like this one against the real schema, with the app bypassed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- the gate -->
+  <section class="sec" id="gate">
+    <div class="wrap">
+      <p class="eyebrow">The closure gate</p>
+      <h2 class="h2">Eight checks before a complaint counts as solved.</h2>
+      <div class="oop rv">
+        <div class="glass o"><span class="mono">NOT_OWNER</span><strong>Owner only</strong><p>Only the assigned person can ask to close. Not a colleague, not the bot on someone else's case.</p></div>
+        <div class="glass o"><span class="mono">NO_RECORD</span><strong>Looks it up itself</strong><p>The gate searches the records. A citation helps a reviewer; it isn't trusted.</p></div>
+        <div class="glass o"><span class="mono">NOT_CUSTOMERS</span><strong>Right customer</strong><p>The transaction must exist and belong to this customer.</p></div>
+        <div class="glass o"><span class="mono">PARTIAL · CURRENCY</span><strong>Full amount</strong><p>Succeeded refunds must add up to the claim, in the same currency.</p></div>
+        <div class="glass o"><span class="mono">PENDING</span><strong>Latest state</strong><p>Pending then succeeded is one refund, not two. Pending holds.</p></div>
+        <div class="glass o"><span class="mono">REUSED</span><strong>Used once</strong><p>A record that already closed another complaint is held for a person.</p></div>
+        <div class="glass o"><span class="mono">REVIEW_STALE</span><strong>Real review</strong><p>Fraud, security and big refunds need the right reviewer, after the latest record.</p></div>
+        <div class="glass o"><span class="mono">SOURCE_DOWN</span><strong>Hold, don't guess</strong><p>If a system isn't answering, the gate waits instead of guessing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- security -->
+  <section class="sec sage" id="security">
+    <div class="wrap">
+      <p class="eyebrow">Security</p>
+      <h2 class="h2">Six gaps common in help desks, closed.</h2>
+      <div class="glass table-card rv"><div class="grid-scroll"><table class="t">
+        <thead><tr><th>Gap</th><th>Common practice</th><th>SentinelDesk</th></tr></thead>
+        <tbody>
+          <tr><td>Closing</td><td>Anyone sets the status to resolved</td><td>Only the gate, on the records</td></tr>
+          <tr><td>AI agents</td><td>The bot closes its own chats</td><td>The bot faces the same gate, and can't sign in</td></tr>
+          <tr><td>Evidence</td><td>Agents paste a screenshot</td><td>Only the payments, security and account systems write it</td></tr>
+          <tr><td>Deadlines</td><td>Lowered to hide a breach</td><td>Never move later; breaches stay recorded</td></tr>
+          <tr><td>Reviews</td><td>Self-approved</td><td>Right team, not the owner, after the evidence</td></tr>
+          <tr><td>History</td><td>Editable</td><td>Append-only, hash-chained, tamper shows</td></tr>
+        </tbody></table></div></div>
+      <div class="lockbox rv">
+        <div class="lock-stage">
+          <i class="lock-shadow" aria-hidden="true"></i>
+          <svg class="clay lock-fallback" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="cf"><path filter="url(#clay)" stroke="url(#gGrey)" stroke-width="20" stroke-linecap="round" fill="none" d="M68 104 V74 a32 32 0 0 1 64 0 V104"/><rect filter="url(#clay)" fill="url(#gGreen)" x="38" y="94" width="124" height="88" rx="28"/><circle fill="#173a26" cx="100" cy="130" r="10"/><rect fill="#173a26" x="95" y="132" width="10" height="24" rx="5"/></g></svg>
+          <canvas class="lock-gl" id="lockGl" role="img" aria-label="A 3D padlock. Drag to turn it, tap to try to force a closure."></canvas>
+        </div>
+        <div class="lock-copy">
+          <p class="eyebrow">Try it</p>
+          <h3 class="lock-h">Try to force a closure.</h3>
+          <p class="lede">Drag the lock to turn it. Then try to open it: each try sends a statement the database refuses, word for word.</p>
+          <div class="lock-row"><button class="btn primary" id="lockBtn" type="button">Try to force it</button><span class="small muted mono" id="lockCount">0 of 4 tried</span></div>
+          <pre class="term lock-term" id="lockTerm" aria-live="polite"><span class="p">sqlite&gt;</span> -- waiting for your first try</pre>
+        </div>
+      </div>
+      <h3 class="h3">The page itself</h3>
+      <ul class="adds rv">
+        <li><strong>Passwords.</strong> PBKDF2-HMAC-SHA256, 600,000 iterations, constant-time compare. Unknown users take as long as wrong passwords.</li>
+        <li><strong>Lockout.</strong> Five wrong passwords lock sign-in for 30 seconds in every tab.</li>
+        <li><strong>Roles checked on every write.</strong> The role is re-read from the database, never taken from the screen.</li>
+        <li><strong>Bound values only.</strong> Every query is a prepared statement.</li>
+        <li><strong>Plain text only.</strong> Markup, script links and invisible characters are refused or removed.</li>
+        <li><strong>Nothing leaves the tab.</strong> No server, no analytics, no cookies, and a strict Content Security Policy.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- tests -->
+  <section class="sec dark" id="tests">
+  <svg class="clay clay-check" data-obj="check" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="cf"><circle filter="url(#clay)" fill="url(#gGreen)" cx="100" cy="102" r="66"/><path filter="url(#clay)" stroke="url(#gPaper)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M68 104 L90 126 L134 80"/></g></svg>
+    <div class="wrap">
+      <p class="eyebrow light">Testing</p>
+      <h2 class="h2 light">We tried to break it 105 ways.</h2>
+      <div class="tests rv">
+        <pre class="term big-term"><span class="p">$</span> node tests/run-selftest.js
+<span class="ok">PASS</span> set a complaint to VERIFIED without an ALLOW decision
+<span class="ok">PASS</span> an agent cannot record a refund in the payments system
+<span class="ok">PASS</span> a refund pending then succeeded counts once, not twice
+<span class="ok">PASS</span> text inside a complaint cannot change a decision
+<span class="ok">PASS</span> a review signed before the evidence must be redone
+<span class="ok">PASS</span> an edit made by dropping the triggers is detected
+…
+105/105 checks passed</pre>
+        <ul class="tally">
+          <li><b>33</b> closure gate</li><li><b>17</b> database, app bypassed</li><li><b>16</b> who can do what</li><li><b>12</b> input guard</li>
+          <li><b>10</b> priority rules</li><li><b>5</b> AI agent vs the gate</li><li><b>5</b> dashboard numbers</li><li><b>7</b> audit chain, experiment B</li>
+        </ul>
+      </div>
+      <div class="cta-row rv"><a class="btn primary big" href="tests.html">Run all 105 in your browser <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- results -->
   <section class="sec" id="results">
-    <h2 class="sec-h">Unsolved complaints accepted as solved: 100% → 10%.</h2>
-    <div class="result">
-      <div class="rbar"><span>Closing is a status change (most help desks)</span><span class="t"><i class="w100 crit"></i></span><b>100%</b></div>
-      <div class="rbar"><span>With SentinelDesk</span><span class="t"><i class="w10 ok"></i></span><b>10%</b></div>
-      <div class="rbar"><span>The cost: real fixes held for a person</span><span class="t"><i class="w20 hold"></i></span><b>20%</b></div>
+  <svg class="clay clay-cal" data-obj="cal" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="cf"><rect filter="url(#clay)" fill="url(#gPaper)" x="32" y="50" width="136" height="124" rx="28"/><rect filter="url(#clay)" fill="url(#gAmber)" x="32" y="50" width="136" height="46" rx="23"/><rect filter="url(#clay)" fill="url(#gGrey)" x="64" y="30" width="16" height="38" rx="8"/><rect filter="url(#clay)" fill="url(#gGrey)" x="120" y="30" width="16" height="38" rx="8"/><text class="clay-t big" x="100" y="152" text-anchor="middle">09</text><text class="clay-t" x="100" y="84" text-anchor="middle">NOV</text></g></svg>
+    <div class="wrap">
+      <p class="eyebrow">Results · 25 labelled cases · synthetic</p>
+      <h2 class="h2">Unsolved complaints accepted as solved: <span class="hl">100% → 10%</span>.</h2>
+      <div class="glass table-card rv"><div class="grid-scroll"><table class="t">
+        <thead><tr><th></th><th class="num">Unsolved accepted</th><th class="num">Solved held back</th></tr></thead>
+        <tbody>
+          <tr><td>Closing is a status change</td><td class="num">10 of 10 · 100%</td><td class="num">0 of 15 · 0%</td></tr>
+          <tr><td>SentinelDesk's gate</td><td class="num strong">1 of 10 · 10%</td><td class="num">3 of 15 · 20%</td></tr>
+        </tbody></table></div></div>
+      <p class="lede rv">The miss: the processor said the refund went through, but the customer's bank sent it back. The three holds: a system was down, the refund came before the complaint, the wrong team signed off. A false hold costs a few minutes; a false close costs a customer their money. Working the queue by priority instead of first come cut late Critical replies from 2 of 3 to 0, while routine questions waited longer (151 to 235 minutes at most).</p>
+      <div class="two-col">
+        <div class="rv"><p class="eyebrow green">Learned</p><ul class="clean"><li>“Resolved” has to be checked against the system that moved the money.</li><li>Make the database refuse what the app refuses.</li><li>Measure the cost of a rule, not just its benefit.</li></ul></div>
+        <div class="rv"><p class="eyebrow amber">Next</p><ul class="clean"><li>Listen for bank return events, to fix the one miss.</li><li>Authenticated events from real payment systems.</li><li>A real language model behind Vela, judged by the same gate.</li></ul></div>
+      </div>
     </div>
-    <p class="lead">25 closure requests, each labelled by hand with what really happened before the check ran. The one it misses: the processor said the refund went through, but the customer's bank sent it back. The three it holds: a system was down, a refund came before the complaint, the wrong team signed off. Working the queue by priority instead of first come cut late Critical replies from 2 to 0, while routine questions waited longer.</p>
-  </section>
-
-  <section class="sec" id="limits">
-    <h2 class="sec-h">What it doesn't do.</h2>
-    <ul class="limits-list">
-      <li>It's a workshop prototype: a made-up company and made-up data. No real customers, systems or results.</li>
-      <li>The payment, security and account systems are simulated by one demo account. Whatever real ones get wrong, SentinelDesk gets wrong too.</li>
-      <li>Everything lives on one device. The log shows tampering; it can't stop someone who controls the device.</li>
-      <li>A check inside one app can't stop a ticket being closed in another system.</li>
-      <li>The rules are ours, written for this workshop, not a legal or industry standard.</li>
-    </ul>
   </section>
 </main>
-<footer class="foot"><span>SentinelDesk, IBS Vibe Coding | AI in Business workshop, Budapest, December 2026.</span><span class="foot-links"><a href="app.html">App</a><a href="tests.html">Checks</a></span></footer>
+
+<footer class="end">
+  <div class="wrap end-in">
+    <p class="end-ta sd-word">Velmora Pay</p>
+    <p class="end-h">Prioritise by rules. Check the records. Keep the proof.</p>
+    <div class="end-row">
+      <a class="btn primary" href="app.html">Open the live demo</a>
+      <a class="btn" href="tests.html">Run the 105 checks</a>
+    </div>
+    <p class="small muted end-note">Built for the IBS Vibe Coding | AI in Business workshop, Budapest, December 2026. SQLite runs in the browser through sql.js (MIT). Fonts: Bricolage Grotesque, Public Sans and Martian Mono under the SIL Open Font Licence; see the <a href="licenses/">licences</a>. Velmora Pay, its people, customers and transactions are fictional.</p>
+  </div>
+</footer>
+
+<script src="assets/js/shim.js?v=8b657483a4" integrity="sha384-rrWpRnNY+aAPNkGFF5qVbP+YpbnuBBelQZG3qejnD9HN/XZh87QIT+6EqKNLIhqS"></script>
+<script src="vendor/sql-asm.js?v=c83beac167" integrity="sha384-04xICOv9QH4nIHeW9MhVi+rzSYpaWEc5wgg8nNu0tjhZAnVs2EtQj0JgwqQRDW+x"></script>
+<script src="assets/js/rules.js?v=13be592f2c" integrity="sha384-OKoNM5JnSg1tcnd84TRq3X0vXda3HMi8g7YOrmgd68/vMvecpwxtMxRgDbko/SWW"></script>
+<script src="assets/js/engine.js?v=8f3f7e2167" integrity="sha384-25rjoNkPx+APPSk8cudrpffGxa6ZADRiB5DfjBvwW5JDx7qJ0HhqsuauYXCgHRP7"></script>
+<script src="assets/js/fixtures.js?v=000c9ad810" integrity="sha384-VBQwixCXYmAPtxZuieNbJA2rsFKoIGoZSKaY2q79ujeV/UVN4ljWYKGOLliqZKnh"></script>
+<script src="assets/js/clay3d.js?v=0c25e14702" integrity="sha384-HHeOFjk+gXlLpsWjdX76veYbEpfXcrIXTLB+WT+x/BWMy11jdrr1+e8/l4TeXW6b"></script>
+<script src="assets/js/loader.js?v=8f487d12f0" integrity="sha384-VKN7BrT0Z0RXspRld6dR+1Fetpf39b27jxBTtGVnJ6Q2HOE/jwd0ZfKLxjbV+dfM"></script>
+<script src="assets/js/site.js?v=6c7d3a3f9a" integrity="sha384-lGppqiZRDJIXzv2E8MVIOnzcFN8A7dU+bdH5ZbTpF8PwGNWHtg7kHPCp8cN9Au6l"></script>
+<script src="vendor/gsap.min.js?v=3d1bea374a" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f"></script>
+<script src="vendor/ScrollTrigger.min.js?v=b5bb360661" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j"></script>
+<script src="vendor/SplitText.min.js?v=7b299a6b26" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs"></script>
+<script src="assets/js/fx.js?v=a3583e2d50" integrity="sha384-3IRoNBjwrRLv9uggIYxrsXjBlD9HF7wpYtW4OYgIjQzq7UZblY3xp3ViWY7fL7wu"></script>
+<script src="assets/js/bg.js?v=dfb3890f54" integrity="sha384-8C1kjCjI1SuYIVIkz12WkTftAQIOWLk6Ke3oaE1MLyS9LlTRlPlOQW8KVvNjvcgl"></script>
+<script src="assets/js/cursor.js?v=eb080b7e27" integrity="sha384-YrKMKHVkvTGiUfhcZ/vkydok1E1AOsqf2/4udwjEimMwDsN1kADQ0B3kCEWOX0Gh"></script>
+<script src="assets/js/proof.js?v=08fb079a25" integrity="sha384-LaKbGkQdyGAzau61ewzfR0w5HL333r9O0ewQ+5VITC+yI+fZp2AIavV4G4wk4Hen"></script>
+<script src="assets/js/scene3d.js?v=aff07e6e98" integrity="sha384-nMESPQ4SZOUaCH5M1fpD71W8lsfhbXNj4/hL1Pr3KR4oi8AMtmR9vBAkMMF0ylgr"></script>
 </body>
 </html>

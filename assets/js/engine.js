@@ -15,7 +15,7 @@
   class ValidationError extends Error { constructor(m) { super(m); this.name = "ValidationError"; } }
   class DatabaseError extends Error { constructor(m) { super(m); this.name = "DatabaseError"; } }
 
-  // ------------------------------------------------------------------ text guard (same rules as Thavanai)
+  // ------------------------------------------------------------------ text guard
   const INVISIBLE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F­؜᠎​-‏‪-‮⁠-⁤⁦-⁯﻿]/g;
   const MARKUP = [/<\/?[a-z!?]/i, /(java|vb)script\s*:/i, /data\s*:\s*text\/html/i, /\bon[a-z]{3,}\s*=/i, /&(#x?[0-9a-f]+|lt|gt|quot|apos);?/i, /\$\{|\{\{/];
   const TextGuard = {
@@ -77,7 +77,7 @@
     return Array.from(Hh, (x) => (x >>> 0).toString(16).padStart(8, "0")).join("");
   }
 
-  // ------------------------------------------------------------------ passwords (PBKDF2-HMAC-SHA256, 600,000 iterations, as in Thavanai)
+  // ------------------------------------------------------------------ passwords (PBKDF2-HMAC-SHA256, 600,000 iterations)
   const ITERATIONS = 600000;
   const enc = new TextEncoder();
   const b64 = (u) => (typeof btoa === "function" ? btoa(String.fromCharCode.apply(null, Array.from(u))) : Buffer.from(u).toString("base64"));
