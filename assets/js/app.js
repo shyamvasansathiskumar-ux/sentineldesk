@@ -107,9 +107,12 @@
   function field(label, control, hint) { const id = control.id || ("f" + Math.random().toString(36).slice(2, 9)); control.id = id; return h("div", { class: "field" }, h("label", { for: id, text: label }), control, hint ? h("small", { class: "hint", text: hint }) : null); }
   const input = (attrs) => h("input", Object.assign({ class: "in", autocomplete: "off", spellcheck: "false" }, attrs));
   function select(options, value, attrs) { const s = h("select", Object.assign({ class: "in" }, attrs)); options.forEach(([v, l]) => s.append(h("option", { value: v, text: l, selected: String(v) === String(value) }))); return s; }
+  /** On a phone each row becomes a card; data-l gives every cell its column name. */
   function table(cols, rows, caption) {
-    return h("div", { class: "grid-wrap" }, h("table", { class: "grid" }, caption ? h("caption", { class: "sr-only", text: caption }) : null,
-      h("thead", null, h("tr", null, cols.map((c) => h("th", { scope: "col", class: c.num ? "num" : null, text: c.label || c })))), h("tbody", null, rows)));
+    const names = cols.map((c) => c.label || c);
+    [].concat(rows).forEach((tr) => { if (tr && tr.children) Array.from(tr.children).forEach((td, i) => td.setAttribute("data-l", names[i] || "")); });
+    return h("div", { class: "grid-wrap" }, h("table", { class: "grid cards" }, caption ? h("caption", { class: "sr-only", text: caption }) : null,
+      h("thead", null, h("tr", null, names.map((n, i) => h("th", { scope: "col", class: cols[i].num ? "num" : null, text: n })))), h("tbody", null, rows)));
   }
 
   // ---------------------------------------------------------------- formatting (Budapest time)

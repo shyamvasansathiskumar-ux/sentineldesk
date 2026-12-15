@@ -103,3 +103,26 @@
 .site-main { gap: 56px; }
 .limits-list { display: grid; gap: 10px; padding-left: 20px; margin: 0; }
 .limits-list li { line-height: 1.5; }
+
+/* phones: tables become cards, the top bar stays on one line */
+@media (max-width: 640px) {
+  .top .today { display: none; }
+  .brand .muted { display: none; }
+  .tiles.five > :last-child { grid-column: 1 / -1; }
+  .grid-wrap:has(.cards) { border: 0; background: transparent; overflow: visible; }
+  .grid.cards thead { display: none; }
+  .grid.cards, .grid.cards tbody { display: block; }
+  .grid.cards tr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-solid); }
+  .grid.cards td { display: flow-root; padding: 3px 0 3px 100px; border: 0; white-space: normal; max-width: none; min-width: 0; text-align: left; }
+  .grid.cards td::before { content: attr(data-l); float: left; width: 92px; margin-left: -100px; font: 600 12px/1.9 var(--body); color: var(--muted); }
+  .grid.cards td:empty, .grid.cards td[data-l=""] { display: none; }
+  .grid.cards td.num { text-align: left; }
+  .grid.cards td .sub { max-width: none; }
+  .case-h h1 { font-size: 30px; }
+  .verdict { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .reasons li { grid-template-columns: 52px minmax(0, 1fr); }
+  .timeline li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .bar { grid-template-columns: 110px minmax(0, 1fr) 28px; }
+  .confusion td { min-width: 0; padding: 10px; font-size: 18px; }
+  .row > .in, .row > select { flex: 1 1 100%; }
+}
