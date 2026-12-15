@@ -4,9 +4,9 @@ global.SDRules = require("../assets/js/rules.js");
 global.SDEngine = require("../assets/js/engine.js");
 global.SDSeed = require("../assets/js/seed.js");
 global.SDFixtures = require("../assets/js/fixtures.js");
-const initSqlJs = require("../vendor/sql-wasm.js");
+const initSqlJs = require("../vendor/sql-asm.js");
 (async () => {
-  const SQL = await initSqlJs({ locateFile: (f) => path.join(__dirname, "..", "vendor", f) });
+  const SQL = await initSqlJs();
   const { runAll } = require("../assets/js/selftest.js");
   const res = await runAll(SQL, { quick: process.argv.includes("--quick") });
   let fail = 0;

@@ -2,62 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#24456e">
-<title>SentinelDesk · Velmora Pay support</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1433">
+<title>SentinelDesk</title>
 <meta name="description" content="A complaint desk that checks the evidence before it accepts that a problem is solved. Fictional company, synthetic data, runs in your browser.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/base.css?v=405495cd4b" integrity="sha384-fUUmGbATvEh01HkIMQDGL+eSgPV1/oTU6/BsLjV0y/pnTKdT1/SnICP/uE1vzm2z">
-<link rel="stylesheet" href="assets/css/app.css?v=567e5c7939" integrity="sha384-PhHCz2884JvJqDBwnyGmMk6OXcgxSyNcJFUMaivONxGHHUzLGWdX+5ChmJrPwlGM">
-<link rel="stylesheet" href="assets/css/sd.css?v=398b1820a4" integrity="sha384-BOxh0uCcEQ71d4ippI7Q+TpMe0NjoQFbnzvawwWb/awU7MXR3sC7AlPgSU6jPjIm">
+<link rel="stylesheet" href="assets/css/desk.css?v=8ad20e7436" integrity="sha384-FBsIrPE4U+PZm/pznELCEf2TEChvoOy7xHXTo4wyrU3MvBU+V0fB2F+sJ4DUNVV/">
 <script src="assets/js/guard.js?v=0436527ce7" integrity="sha384-+rorycYWsqe0dRbi8RdW1Dc22q6+nUukYqyldaYpT91R4Sn46WRA6sNqDd0EAoqb"></script>
 </head>
 <body class="app">
-<div class="atmos" aria-hidden="true"><i></i><i></i><i></i></div>
-
 <div id="splash" class="splash" role="status" aria-live="polite">
   <div class="splash-in">
-    <svg class="splash-mark" viewBox="0 0 120 120" aria-hidden="true"><path class="tag" d="M60 14 L98 28 V58 C98 82 82 98 60 106 C38 98 22 82 22 58 V28 Z"/><circle class="hole" cx="60" cy="46" r="6"/><rect class="bar b1" x="40" y="60" width="40" height="7" rx="2"/><rect class="bar b2" x="40" y="72" width="30" height="7" rx="2"/><rect class="bar b3" x="40" y="84" width="20" height="7" rx="2"/></svg>
-    <p class="splash-ta">Velmora Pay · support</p>
+    <div class="splash-strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <p class="splash-word">SentinelDesk</p>
-    <p class="splash-sub">A closed ticket should mean a solved problem.</p>
-    <div class="splash-bar"><span></span></div>
-    <p class="splash-foot" id="splashFoot">Starting the database in this tab</p>
+    <p class="splash-foot" id="splashFoot">Loading</p>
   </div>
 </div>
-
 <header class="top" id="top" hidden>
-  <a class="brand" href="index.html" aria-label="SentinelDesk project site">
-    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14 L98 28 V58 C98 82 82 98 60 106 C38 98 22 82 22 58 V28 Z"/><rect x="40" y="60" width="40" height="7" rx="2"/><rect x="40" y="72" width="30" height="7" rx="2"/></svg>
-    <span>SentinelDesk <b class="muted">· Velmora Pay</b></span>
-  </a>
+  <a class="brand" href="index.html" aria-label="SentinelDesk project page"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#e8452c"/><rect x="34" y="2" width="28" height="28" rx="6" fill="#f7e463"/><rect x="2" y="34" width="28" height="28" rx="6" fill="#4fc1c6"/><rect x="35.5" y="35.5" width="25" height="25" rx="5" fill="none" stroke="#4fc1c6" stroke-width="3"/></svg><span>SentinelDesk <span class="muted">for Velmora Pay</span></span></a>
   <nav class="menu" id="menu" aria-label="App"></nav>
-  <div class="top-right">
-    <span class="today mono" id="today"></span>
-    <button class="btn ghost icon" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
-  </div>
+  <div class="top-right"><span class="today" id="today"></span><button class="btn ghost icon" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu" hidden>Menu</button></div>
 </header>
-
 <main id="view" class="view" tabindex="-1"></main>
-
 <footer class="foot" id="foot" hidden>
-  <span>Velmora Pay is fictional. Every customer, transaction and amount is synthetic and stays in this browser.</span>
-  <span class="foot-links"><a href="index.html">Project site</a><a href="tests.html">Run the checks</a><button class="linkish" id="resetBtn" type="button">Reset the demo</button></span>
+  <span>Velmora Pay is fictional. Every customer, transaction and amount is made up and stays on this device.</span>
+  <span class="foot-links"><a href="index.html">About</a><a href="tests.html">Run the checks</a><button class="linkish" id="resetBtn" type="button">Reset the demo</button></span>
 </footer>
-
 <div id="modal-root"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<noscript><p class="noscript">SentinelDesk needs JavaScript. The project site works without it.</p></noscript>
-
-<script src="vendor/sql-wasm.js?v=43a1f4a4e4" integrity="sha384-1fHJox8K973mCCD3PTAOc0ljrAGXD2VeK8zf+vNIdx55pWPULNlpxKMkU8bF4nUd"></script>
+<noscript><p class="noscript">SentinelDesk needs JavaScript.</p></noscript>
+<script src="vendor/sql-asm.js?v=c83beac167" integrity="sha384-04xICOv9QH4nIHeW9MhVi+rzSYpaWEc5wgg8nNu0tjhZAnVs2EtQj0JgwqQRDW+x"></script>
 <script src="assets/js/rules.js?v=13be592f2c" integrity="sha384-OKoNM5JnSg1tcnd84TRq3X0vXda3HMi8g7YOrmgd68/vMvecpwxtMxRgDbko/SWW"></script>
-<script src="assets/js/engine.js?v=cff0f27805" integrity="sha384-8dtz9wz74VhqvYcLEW5jKfXPRINf5kixdeoN4Gu4/0/kbhFIWP10bjxLjb/nCZ/z"></script>
+<script src="assets/js/engine.js?v=b4c35d7ca1" integrity="sha384-odsU4iqp0gltM8toEznVEYnfLqLZAk9s+3kA5NGP6kZlYC0Sstq+V0ugWDUyRLNe"></script>
 <script src="assets/js/seed.js?v=f0771e99a2" integrity="sha384-/4J3x/9n+krMPCDuofsuWuFTvOvGg1vGALuoLwdjpm7uxP9SnrgtJQ5Zn5vwph0F"></script>
 <script src="assets/js/fixtures.js?v=000c9ad810" integrity="sha384-VBQwixCXYmAPtxZuieNbJA2rsFKoIGoZSKaY2q79ujeV/UVN4ljWYKGOLliqZKnh"></script>
-<script src="assets/js/app.js?v=db0bd0c19f" integrity="sha384-c86jn1pKP18lijABmU1LZiRzlx3dgv/rLGg9ybKedkeOtq+AyF1VnKxBO5I6Pzwl"></script>
-<script src="assets/js/bg.js?v=b650b12329" integrity="sha384-eRUmiX/OiFjNupnIkcFHWHy3htV70VrffDyLW65TnLjCQTVB857GF13ZVlOkOFUJ"></script>
+<script src="assets/js/app.js?v=193ff5ef25" integrity="sha384-Q25hRC1drRukvnBiFUiq1FjqbrCuoszNeu6jh0R3b+az5VCxsL8tpdYFvZjNoUyo"></script>
 </body>
 </html>

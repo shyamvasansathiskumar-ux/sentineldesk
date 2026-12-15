@@ -102,7 +102,7 @@
   }
 
   // ---------------------------------------------------------------- layout pieces
-  const winBar = (title) => h("div", { class: "win-bar" }, h("span", { class: "win-title", text: title }), h("span", { class: "dots", "aria-hidden": "true" }, h("i"), h("i"), h("i")));
+  const winBar = (title) => h("div", { class: "win-bar" }, h("h2", { class: "win-title", text: title }));
   const win = (title, ...body) => h("section", { class: "win" }, winBar(title), h("div", { class: "win-body" }, body));
   function field(label, control, hint) { const id = control.id || ("f" + Math.random().toString(36).slice(2, 9)); control.id = id; return h("div", { class: "field" }, h("label", { for: id, text: label }), control, hint ? h("small", { class: "hint", text: hint }) : null); }
   const input = (attrs) => h("input", Object.assign({ class: "in", autocomplete: "off", spellcheck: "false" }, attrs));
@@ -154,7 +154,7 @@
   addEventListener("hashchange", render);
   function chrome(path) {
     $("#top").hidden = false; $("#foot").hidden = false;
-    $("#today").textContent = new Date().toLocaleString("en-GB", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " Budapest";
+    $("#today").textContent = new Date().toLocaleString("en-GB", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + ", Budapest time";
     const menu = $("#menu"); menu.replaceChildren();
     if (user) {
       const items = [["home", "Home"], ["queue", "Queue"], ["bot", "AI agent"], ["systems", user.role === "OPS" ? "Systems" : "Records"], ["experiments", "Experiments"], ["audit", "Audit log"], ["rules", "Rules"]];
@@ -223,9 +223,18 @@
     } else if (user.role === "OPS") { mine = []; mineTitle = ""; }
     else { mine = open.filter((c) => c.assignee === me); mineTitle = "Your complaints"; }
     const pctTxt = (v) => (v == null ? "N/A" : v + "%");
+    const ordered = all.filter((c) => R.OPEN_STATUSES.includes(c.status)).sort(R.queueCompare).concat(all.filter((c) => !R.OPEN_STATUSES.includes(c.status)).sort((a, b) => a.id.localeCompare(b.id)));
+    const weather = h("div", { class: "weather" }, ordered.map((c) => {
+      const isOpen = R.OPEN_STATUSES.includes(c.status), late = isOpen && R.responseState(c, now) === "OVERDUE";
+      const word = isOpen ? cap(c.priority) : c.status === "VERIFIED" ? "Verified" : "Exception";
+      return h("a", { class: "wx " + (isOpen ? c.priority : "closed " + c.status) + (late ? " late" : ""), href: "#/case?id=" + c.id, "aria-label": c.id + ", " + word + (late ? ", first reply overdue" : "") },
+        h("b", { text: c.id.slice(3) }), h("span", { text: word }));
+    }));
     return h("div", { class: "stack" },
-      h("div", { class: "home-head" }, h("div", null, h("p", { class: "label", text: "Signed in as " + name(me) + " · " + E.ROLES[user.role] }), h("h1", { class: "page-h big", text: "What needs attention" }))),
-      h("div", { class: "tiles five" },
+      h("div", { class: "home-head" }, h("div", { class: "stack", style: "gap:6px" }, h("p", { class: "label", text: name(me) + ", " + E.ROLES[user.role].toLowerCase() }), h("h1", { class: "page-h big", text: "What needs attention" }))),
+      win("The queue right now", h("p", { class: "small muted", text: "Every complaint, worst first. Colour is priority; “late” means the first reply is overdue. Tap one to open it." }), weather,
+        h("div", { class: "wx-key", "aria-hidden": "true" }, [["CRITICAL", "var(--crit)"], ["HIGH", "var(--high)"], ["MEDIUM", "var(--med)"], ["LOW", "var(--low)"]].map(([p, c]) => h("span", null, h("i", { style: "background:" + c }), cap(p))), h("span", null, h("i", { style: "box-shadow: inset 0 0 0 1.5px var(--ok)" }), "Closed"))),
+      h("div", { class: "tiles" },
         tile(crit, "Critical open", "fraud, takeovers, flagged", "crit", "#/queue?priority=CRITICAL"),
         tile(overdue.length, "Overdue first reply", "past the response deadline", "crit", "#/queue?resp=OVERDUE"),
         tile(stuck, "Held or blocked", "closure refused by the gate", "warn", "#/queue?gate=STUCK"),
@@ -635,17 +644,17 @@
     const splash = $("#splash");
     try {
       if (!window.initSqlJs) throw new Error("the database engine did not load");
-      SQL = await E.loadSql("", (f, s) => { $("#splashFoot").textContent = { download: "Fetching the database engine", verify: "Checking its SHA-384 fingerprint", start: "Starting SQLite", ready: "Opening the desk" }[s] || ""; });
+      SQL = await E.loadSql("", (f, s) => { $("#splashFoot").textContent = { start: "Starting the database in this tab", ready: "Opening the desk" }[s] || ""; });
       const bytes = await Store.get();
       let database = null;
       if (bytes) { try { database = new E.Database(SQL, bytes); if (!database.get("SELECT 1 AS ok FROM complaint LIMIT 1")) database = null; } catch (e) { database = null; } }
       if (!database) { database = new E.Database(SQL); S.seed(database, Date.now()); await Store.put(database.export()); }
       attach(database);
       render();
-      setTimeout(() => { splash.classList.add("done"); setTimeout(() => splash.remove(), 700); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900);
+      setTimeout(() => { splash.classList.add("done"); setTimeout(() => splash.remove(), 500); }, 250);
     } catch (e) {
       console.error(e);
-      $("#splashFoot").textContent = "Could not start: " + (e && e.message || e) + ". Open this page through a web server (not file://).";
+      $("#splashFoot").textContent = "Could not start: " + (e && e.message || e) + ".";
     }
   })();
 })();

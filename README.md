@@ -10,6 +10,8 @@ Built for the IBS *Vibe Coding | AI in Business* workshop (Budapest, December 20
 - `app.html`: the app. Sign in with any demo account shown on the sign-in screen.
 - `tests.html`: 105 loophole checks, run live in your browser
 
+SQLite runs as the pure-JavaScript build of sql.js, so the app works anywhere a page can run script, including sandboxed viewers that block WebAssembly.
+
 ## Problem statement (Deliverable 1)
 
 Customer support managers at Velmora Pay, a fictional fintech, rely on agents and an AI chatbot to prioritise complaints and mark them resolved. A ticket can be closed as "refund processed" when no refund exists, so unresolved money problems are counted as solved and urgent fraud cases can wait behind routine questions. We built SentinelDesk, a complaint desk that prioritises by transparent rules and accepts a resolution only when the payment, security or account records support it. **KPI: false-resolution acceptance rate** (unsolved complaints accepted as solved ÷ all unsolved closure attempts), measured on labelled synthetic cases.
@@ -59,7 +61,7 @@ Opening the files directly (`file://`) does not work, because the browser blocks
 
 ## Security of the page itself
 
-Strict Content Security Policy (no inline or third-party scripts, no network calls), Subresource Integrity on every script and stylesheet (`tools/sri.py`), the SQLite WebAssembly is SHA-384-checked before it runs, frame protection, `no-referrer`. Passwords: PBKDF2-HMAC-SHA256, 600,000 iterations, constant-time compare; unknown users take as long as wrong passwords; 5 wrong attempts lock sign-in for 30 seconds across tabs. Free text refuses markup, card numbers, IBANs, emails, phone numbers and passwords, and drops invisible characters.
+Strict Content Security Policy (no inline or third-party scripts, no network calls, no WebAssembly), Subresource Integrity on every script and stylesheet (`tools/sri.py`), frame protection, `no-referrer`. Passwords: PBKDF2-HMAC-SHA256, 600,000 iterations, constant-time compare; unknown users take as long as wrong passwords; 5 wrong attempts lock sign-in for 30 seconds across tabs. Free text refuses markup, card numbers, IBANs, emails, phone numbers and passwords, and drops invisible characters.
 
 ## Limits
 

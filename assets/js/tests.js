@@ -12,7 +12,7 @@
       for (const g of groups) {
         const sec = el("section", "win"), bar = el("div", "win-bar"), body = el("div", "win-body");
         const pass = g.tests.filter((t) => t.ok).length;
-        bar.append(el("span", "win-title", g.name + " · " + pass + "/" + g.tests.length));
+        bar.append(el("h2", "win-title", g.name + ": " + pass + " of " + g.tests.length));
         const ul = el("ul", "reasons");
         for (const t of g.tests) {
           n++; if (t.ok) ok++;

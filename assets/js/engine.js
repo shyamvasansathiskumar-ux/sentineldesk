@@ -636,25 +636,19 @@ BEGIN SELECT RAISE(ABORT, 'Deadline history cannot be deleted.'); END;
     }
   }
 
-  // ------------------------------------------------------------------ the SQLite engine (hash-checked, as in Thavanai)
-  const WASM_SHA384 = "R/MwdqDq6/VfWyY+p8u2RAFr+3gVOgzxeJqDeDxCnpQaVqOc9tEFLu4wdQfoDpb5";
-  const WASM_BYTES = 652953;
+  // ------------------------------------------------------------------ the SQLite engine
+  /** sql.js, pure JavaScript build (no WebAssembly, no download): it runs anywhere a page can run script,
+      including sandboxed viewers that block WebAssembly. The file itself is pinned by Subresource Integrity. */
   async function loadSql(base, onProgress) {
     const report = (f, s) => { if (typeof onProgress === "function") { try { onProgress(f, s); } catch (e) { /* display only */ } } };
-    report(0, "download");
-    const res = await fetch((base || "") + "vendor/sql-wasm.wasm", { credentials: "omit", cache: "force-cache" });
-    if (!res.ok) throw new Error("could not download the database engine");
-    const bytes = new Uint8Array(await res.arrayBuffer());
-    report(0.8, "verify");
-    const digest = b64(new Uint8Array(await crypto.subtle.digest("SHA-384", bytes)));
-    if (digest !== WASM_SHA384 || bytes.length !== WASM_BYTES) throw new Error("the database engine failed its integrity check");
-    report(0.9, "start");
-    const SQL = await global.initSqlJs({ wasmBinary: bytes });
+    report(0.2, "start");
+    if (typeof global.initSqlJs !== "function") throw new Error("the database engine did not load");
+    const SQL = await global.initSqlJs();
     report(1, "ready");
     return SQL;
   }
 
-  const api = { ValidationError, DatabaseError, TextGuard, DataGuard, sha256, Passwords, ROLES, can, SCHEMA, Database, Audit, Users, Desk, loadSql, WASM_SHA384 };
+  const api = { ValidationError, DatabaseError, TextGuard, DataGuard, sha256, Passwords, ROLES, can, SCHEMA, Database, Audit, Users, Desk, loadSql };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.SDEngine = api;
 })(typeof self !== "undefined" ? self : this);
