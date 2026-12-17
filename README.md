@@ -1,5 +1,7 @@
 # SentinelDesk
 
+[![tests](https://github.com/shyamvasansathiskumar-ux/sentineldesk/actions/workflows/tests.yml/badge.svg)](https://github.com/shyamvasansathiskumar-ux/sentineldesk/actions/workflows/tests.yml)
+
 **A closed ticket should mean a solved problem.**
 
 A complaint desk for Velmora Pay, a fictional fintech. It puts complaints in order by published rules, and it will not let anyone, human or AI, mark a complaint solved until the payment, security or account records show that it is.
